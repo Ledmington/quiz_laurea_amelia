@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8b1a1a">
+  <title>Quiz di Laurea 🎓</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="coriandoli"></canvas>
+
+  <header>
+    <div class="ritratto">
+      <img id="foto" src="amelia.png" alt="">
+      <span class="tocco">🎓</span>
+    </div>
+    <div class="alloro">🌿🌿🌿</div>
+    <h1 id="titolo">Quiz di Laurea</h1>
+    <div id="badge-spettatore" class="badge nascosto">👀 Modalità spettatore</div>
+    <div id="badge-spettatori" class="badge nascosto"></div>
+  </header>
+
+  <main>
+    <section id="schermata-errore" class="schermata nascosto">
+      <p class="grande">⚠️</p>
+      <p id="testo-errore"></p>
+    </section>
+
+    <section id="schermata-ruolo" class="schermata nascosto">
+      <p class="sottotitolo">Chi sei?</p>
+      <button id="btn-festeggiata" class="btn btn-grande">Sono <span class="nome"></span> 🎓</button>
+      <button id="btn-spettatore" class="btn btn-grande btn-secondario">Guardo e basta 👀</button>
+    </section>
+
+    <section id="schermata-codice" class="schermata nascosto">
+      <p class="sottotitolo">Inserisci il codice segreto</p>
+      <form id="form-codice">
+        <input id="input-codice" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+        <p id="errore-codice" class="errore nascosto">Codice sbagliato! Sei davvero <span class="nome"></span>? 🤨</p>
+        <button type="submit" class="btn">Entra</button>
+      </form>
+      <button id="btn-indietro" class="btn-link">← Indietro</button>
+    </section>
+
+    <section id="schermata-attesa" class="schermata nascosto">
+      <div id="attesa-festeggiata" class="nascosto">
+        <p class="sottotitolo">Ciao Dottoressa! 👋</p>
+        <p>Quando sei pronta, premi il bottone: i tuoi amici vedranno tutto in diretta.</p>
+        <button id="btn-inizia" class="btn btn-grande">Inizia il quiz!</button>
+      </div>
+      <div id="attesa-spettatore" class="nascosto">
+        <p class="grande pulsa">⏳</p>
+        <p class="sottotitolo"><span class="nome"></span> sta per iniziare…</p>
+        <p>Resta su questa pagina: vedrai le sue risposte in diretta.</p>
+      </div>
+    </section>
+
+    <section id="schermata-domanda" class="schermata nascosto">
+      <div class="avanzamento"><div id="barra" class="barra"></div></div>
+      <p id="contatore" class="contatore"></p>
+      <h2 id="testo-domanda"></h2>
+      <div id="risposte" class="risposte"></div>
+      <p id="commento" class="commento nascosto"></p>
+      <button id="btn-avanti" class="btn nascosto">Avanti →</button>
+      <p id="attesa-risposta" class="attesa-risposta nascosto"></p>
+    </section>
+
+    <section id="schermata-finale" class="schermata nascosto">
+      <p class="grande">🎉</p>
+      <p id="punteggio" class="punteggio"></p>
+      <p id="frase-punteggio" class="frase-punteggio"></p>
+      <div id="messaggio-finale" class="messaggio-finale"></div>
+      <button id="btn-ricomincia" class="btn btn-secondario nascosto">Ricomincia</button>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

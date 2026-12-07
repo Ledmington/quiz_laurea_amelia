@@ -1,0 +1,28 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "quiz": {
+      "stato": {
+        ".read": true,
+        ".write": true,
+        ".validate": "newData.hasChildren(['fase', 'indice', 'punteggio'])",
+        "fase": {
+          ".validate": "newData.isString() && (newData.val() === 'attesa' || newData.val() === 'domanda' || newData.val() === 'finale')"
+        },
+        "indice": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 100" },
+        "punteggio": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 100" },
+        "rispostaScelta": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 20" },
+        "aggiornato": { ".validate": "newData.isNumber()" },
+        "$altro": { ".validate": false }
+      },
+      "spettatori": {
+        ".read": true,
+        "$id": {
+          ".write": true,
+          ".validate": "newData.isNumber()"
+        }
+      }
+    }
+  }
+}
