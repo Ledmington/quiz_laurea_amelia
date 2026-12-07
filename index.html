@@ -14,15 +14,15 @@
 
   <header>
     <div class="ritratto">
-      <img id="foto" src="amelia.png" alt="">
+      <img id="foto" src="asset/amelia.png" alt="">
       <span class="tocco">🎓</span>
     </div>
     <div class="alloro">🌿🌿🌿</div>
     <h1 id="titolo">Quiz di Laurea</h1>
-    <div id="badge-spettatore" class="badge nascosto">👀 Modalità spettatore</div>
-    <div id="badge-spettatori" class="badge nascosto"></div>
-    <nav id="comandi" class="comandi nascosto">
-      <button id="btn-reset" class="btn-piccolo nascosto">🔄 Ricomincia</button>
+    <div class="badge solo-spettatore">👀 Modalità spettatore</div>
+    <div id="badge-spettatori" class="badge solo-festeggiata nascosto"></div>
+    <nav class="comandi solo-dentro">
+      <button id="btn-ricomincia" class="btn-piccolo solo-festeggiata">🔄 Ricomincia</button>
       <button id="btn-esci" class="btn-piccolo">🚪 Esci</button>
     </nav>
   </header>
@@ -50,12 +50,12 @@
     </section>
 
     <section id="schermata-attesa" class="schermata nascosto">
-      <div id="attesa-festeggiata" class="nascosto">
+      <div class="solo-festeggiata">
         <p class="sottotitolo">Ciao Dottoressa! 👋</p>
         <p>Quando sei pronta, premi il bottone: i tuoi amici vedranno tutto in diretta.</p>
         <button id="btn-inizia" class="btn btn-grande">Inizia il quiz!</button>
       </div>
-      <div id="attesa-spettatore" class="nascosto">
+      <div class="solo-spettatore">
         <p class="grande pulsa">⏳</p>
         <p class="sottotitolo"><span class="nome"></span> sta per iniziare…</p>
         <p>Resta su questa pagina: vedrai le sue risposte in diretta.</p>
@@ -68,8 +68,8 @@
       <h2 id="testo-domanda"></h2>
       <div id="risposte" class="risposte"></div>
       <p id="commento" class="commento nascosto"></p>
-      <button id="btn-avanti" class="btn nascosto">Avanti →</button>
-      <p id="attesa-risposta" class="attesa-risposta nascosto"></p>
+      <button id="btn-avanti" class="btn solo-festeggiata nascosto">Avanti →</button>
+      <p id="attesa-risposta" class="attesa-risposta solo-spettatore"></p>
     </section>
 
     <section id="schermata-finale" class="schermata nascosto">
@@ -77,7 +77,6 @@
       <p id="punteggio" class="punteggio"></p>
       <p id="frase-punteggio" class="frase-punteggio"></p>
       <div id="messaggio-finale" class="messaggio-finale"></div>
-      <button id="btn-ricomincia" class="btn btn-secondario nascosto">Ricomincia</button>
     </section>
   </main>
 

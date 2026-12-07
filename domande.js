@@ -16,11 +16,11 @@ export const FRASI_PUNTEGGIO = [
   { minimo: 0, frase: "Per fortuna la laurea l'hai già presa! 😂" },
 ];
 
-// Immagini che scorrono sullo sfondo (aggiungi o togli file a piacere)
+// Immagini che scorrono sullo sfondo: mettile nella cartella asset/ e aggiungile qui
 export const STICKER = [
-  "sticker1.png", "sticker2.png", "sticker3.png",
-  "sticker4.png", "sticker5.png", "sticker6.png",
-  "sticker7.png", "sticker8.png", "sticker9.png",
+  "asset/sticker1.png", "asset/sticker2.png", "asset/sticker3.png",
+  "asset/sticker4.png", "asset/sticker5.png", "asset/sticker6.png",
+  "asset/sticker7.png", "asset/sticker8.png", "asset/sticker9.png",
 ];
 
 // Messaggio di auguri mostrato alla fine (puoi andare a capo liberamente)

@@ -12,6 +12,8 @@ export const haRisposto = (stato) => stato.rispostaScelta != null;
 
 export const eUltima = (stato, domande) => stato.indice + 1 >= domande.length;
 
+export const ricomincia = () => STATO_INIZIALE;
+
 export function inizia() {
   return { fase: "domanda", indice: 0, punteggio: 0 };
 }

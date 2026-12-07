@@ -151,7 +151,10 @@ main {
   to { opacity: 1; transform: none; }
 }
 
-.nascosto { display: none !important; }
+.nascosto,
+body:not([data-ruolo]) .solo-dentro,
+body:not([data-ruolo="festeggiata"]) .solo-festeggiata,
+body:not([data-ruolo="spettatore"]) .solo-spettatore { display: none !important; }
 
 .grande { font-size: 3rem; margin: 0 0 8px; }
 

@@ -18,6 +18,7 @@ Sito-quiz per festeggiare la laurea di Amelia. La festeggiata risponde alle doma
 | `quiz.js` | Logica pura: ogni azione (`inizia`, `rispondi`, `avanti`) riceve lo stato e restituisce il nuovo stato, o `null` se non è permessa. Niente DOM né Firebase. |
 | `sync.js` | Unico punto che parla con Firebase: stato condiviso, presenza degli spettatori, controllo della configurazione. |
 | `app.js` | Interfaccia: ruoli, schermate, eventi. `render()` è l'unico punto che disegna la pagina, per entrambi i ruoli, a partire dallo stato ricevuto dal database. |
+| `asset/` | Immagini: la foto in cima e gli sticker del carosello. |
 | `coriandoli.js`, `sfondo.js` | Effetti grafici: coriandoli su canvas, carosello di sticker sullo sfondo. |
 | `firebase-config.js` | Configurazione del progetto Firebase. Non è segreta e **deve** restare nel repository, altrimenti il sito pubblicato non si collega. |
 | `database.rules.json` | Regole del Realtime Database. Si pubblicano a mano dalla console Firebase: non vengono applicate dal deploy. |
@@ -26,7 +27,7 @@ Sito-quiz per festeggiare la laurea di Amelia. La festeggiata risponde alle doma
 
 - La festeggiata non modifica mai il DOM direttamente. `esegui(azione)` calcola il nuovo stato con `quiz.js` e lo scrive su `quiz/stato`; lo ridisegna `onValue`, come per gli spettatori.
 - Gli spettatori leggono soltanto. Si registrano in `quiz/spettatori/{id}` con `onDisconnect().remove()`, così la festeggiata vede quanti sono.
-- Il ruolo vive in `sessionStorage`. "Esci" lo cancella e smette di ascoltare il database, ma non tocca mai il quiz.
+- Il ruolo sta in `data-ruolo` sul `<body>` (e in `sessionStorage`, per sopravvivere ai ricaricamenti). La visibilità legata al ruolo la gestisce il CSS: marca gli elementi con `solo-festeggiata`, `solo-spettatore` o `solo-dentro` invece di mostrarli e nasconderli da JS. "Esci" cancella il ruolo e smette di ascoltare il database, ma non tocca mai il quiz.
 
 Forma di `quiz/stato`:
 
