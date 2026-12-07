@@ -1,6 +1,6 @@
 import { firebaseConfig } from "./firebase-config.js";
 import {
-  TITOLO, NOME, CODICE_FESTEGGIATA, MESSAGGIO_FINALE, FRASI_PUNTEGGIO, DOMANDE, STICKER,
+  TITOLO, NOME, CODICE_FESTEGGIATA, MESSAGGIO_FINALE, FRASI_PUNTEGGIO, PARTI as TUTTE_LE_PARTI, STICKER,
 } from "./domande.js";
 import * as quiz from "./quiz.js";
 import { connetti, erroreConfigurazione } from "./sync.js";
@@ -8,7 +8,8 @@ import { lanciaCoriandoli } from "./coriandoli.js";
 import { creaSfondo } from "./sfondo.js";
 
 const $ = (id) => document.getElementById(id);
-const SCHERMATE = ["errore", "ruolo", "codice", "attesa", "domanda", "finale"];
+const SCHERMATE = ["errore", "ruolo", "codice", "attesa", "intro", "domanda", "finale"];
+const PARTI = TUTTE_LE_PARTI.filter((p) => p.domande?.length);
 
 const mostra = (nome) => {
   for (const s of SCHERMATE) $(`schermata-${s}`).classList.toggle("nascosto", s !== nome);
@@ -49,7 +50,7 @@ function entra(ruolo) {
 
   ascolti.push(sync.ascoltaStato(
     (dati) => {
-      stato = quiz.normalizza(dati, DOMANDE);
+      stato = quiz.normalizza(dati, PARTI);
       render();
     },
     (e) => {
@@ -65,6 +66,7 @@ function esci() {
   stato = quiz.STATO_INIZIALE;
   ultimaFase = null;
   delete document.body.dataset.ruolo;
+  delete document.body.dataset.fase;
   sessionStorage.removeItem("ruolo");
   mostra("ruolo");
 }
@@ -112,16 +114,23 @@ $("btn-ricomincia").addEventListener("click", () => {
   if (confirm("Vuoi davvero ricominciare il quiz da capo?")) esegui(quiz.ricomincia);
 });
 
-$("btn-inizia").addEventListener("click", () => esegui(quiz.inizia));
+$("btn-inizia").addEventListener("click", () => esegui(quiz.inizia, PARTI));
+
+$("btn-via").addEventListener("click", () => esegui(quiz.via));
 
 $("risposte").addEventListener("click", (e) => {
   const bottone = e.target.closest("button[data-indice]");
-  if (bottone) esegui(quiz.rispondi, Number(bottone.dataset.indice), DOMANDE);
+  if (bottone) esegui(quiz.rispondi, Number(bottone.dataset.indice), PARTI);
 });
 
-$("btn-avanti").addEventListener("click", () => esegui(quiz.avanti, DOMANDE));
+$("btn-indovinato").addEventListener("click", () => esegui(quiz.giudica, true, PARTI));
+$("btn-sbagliato").addEventListener("click", () => esegui(quiz.giudica, false, PARTI));
+
+$("btn-avanti").addEventListener("click", () => esegui(quiz.avanti, PARTI));
 
 function render() {
+  document.body.dataset.fase = stato.fase;
+  if (stato.fase === "intro") renderIntro();
   if (stato.fase === "domanda") renderDomanda();
   if (stato.fase === "finale") renderFinale();
   mostra(stato.fase);
@@ -129,29 +138,76 @@ function render() {
   ultimaFase = stato.fase;
 }
 
+function renderIntro() {
+  const parte = PARTI[stato.parte];
+  $("intro-numero").textContent = `Parte ${stato.parte + 1} di ${PARTI.length}`;
+  $("intro-titolo").textContent = parte.titolo ?? "";
+  $("intro-descrizione").textContent = parte.descrizione ?? "";
+}
+
 function renderDomanda() {
-  const d = DOMANDE[stato.indice];
+  const parte = PARTI[stato.parte];
+  const d = quiz.domandaCorrente(stato, PARTI);
+  const aScelta = quiz.aScelta(d);
   const risposto = quiz.haRisposto(stato);
   const completate = stato.indice + (risposto ? 1 : 0);
 
-  $("barra").style.width = `${(completate / DOMANDE.length) * 100}%`;
-  $("contatore").textContent = `Domanda ${stato.indice + 1} di ${DOMANDE.length} · Punti: ${stato.punteggio}`;
-  $("testo-domanda").textContent = d.testo;
-  $("risposte").replaceChildren(...d.risposte.map((testo, i) => bottoneRisposta(testo, i, d, risposto)));
+  $("barra").style.width = `${(completate / parte.domande.length) * 100}%`;
+  $("contatore").textContent =
+    `Parte ${stato.parte + 1} · Domanda ${stato.indice + 1} di ${parte.domande.length} · Punti: ${stato.punteggio}`;
+  $("testo-domanda").textContent = d.testo ?? parte.domanda ?? "";
+
+  renderFigura(d, risposto);
+  $("risposte").replaceChildren(...(aScelta ? d.risposte.map((testo, i) => bottoneRisposta(testo, i, d, risposto)) : []));
+  visibile($("giudizio"), !aScelta && !risposto);
+
+  $("rivelazione").textContent = aScelta ? "" : d.risposta ?? "";
+  visibile($("rivelazione"), !aScelta && risposto);
 
   const commento = $("commento");
   if (risposto) {
-    const giusta = stato.rispostaScelta === d.corretta;
-    commento.textContent = `${giusta ? "✅ Giusto!" : "❌ Sbagliato!"} ${d.commento ?? ""}`;
+    const esito = quiz.eGiusta(stato, d)
+      ? (aScelta ? "✅ Giusto!" : "✅ Indovinato!")
+      : (aScelta ? "❌ Sbagliato!" : "❌ Niente da fare!");
+    commento.textContent = `${esito} ${d.commento ?? ""}`;
   }
   visibile(commento, risposto);
 
-  $("btn-avanti").textContent = quiz.eUltima(stato, DOMANDE) ? "Vedi il risultato 🎉" : "Avanti →";
+  $("btn-avanti").textContent = !quiz.eUltimaDellaParte(stato, PARTI) ? "Avanti →"
+    : !quiz.eUltimaParte(stato, PARTI) ? "Alla prossima parte →"
+    : "Vedi il risultato 🎉";
   visibile($("btn-avanti"), risposto);
 
   $("attesa-risposta").textContent = risposto
     ? "In attesa della prossima domanda… ⏳"
     : `${NOME} sta pensando… 🤔`;
+}
+
+// Prima della risposta mostra il dettaglio (un'altra immagine o uno zoom), dopo l'immagine intera.
+// Cambiando domanda niente transizione, altrimenti lo zoom-out svelerebbe la nuova immagine.
+function renderFigura(d, risposto) {
+  const figura = $("figura");
+  const img = $("figura-img");
+  visibile(figura, Boolean(d.immagine));
+  if (!d.immagine) return;
+
+  const chiave = `${stato.parte}-${stato.indice}`;
+  const nuova = figura.dataset.chiave !== chiave;
+  figura.dataset.chiave = chiave;
+
+  const { dettaglio } = d;
+  const zoom = !risposto && dettaglio && typeof dettaglio === "object";
+  const src = !risposto && typeof dettaglio === "string" ? dettaglio : d.immagine;
+
+  img.classList.toggle("senza-transizione", nuova);
+  if (img.getAttribute("src") !== src) img.src = src;
+  if (zoom) img.style.transformOrigin = `${dettaglio.x}% ${dettaglio.y}%`;
+  img.style.transform = zoom ? `scale(${dettaglio.zoom})` : "none";
+  if (nuova) {
+    img.getBoundingClientRect();
+    img.classList.remove("senza-transizione");
+  }
+  if (typeof dettaglio === "string") new Image().src = d.immagine;
 }
 
 function bottoneRisposta(testo, i, domanda, risposto) {
@@ -169,8 +225,9 @@ function bottoneRisposta(testo, i, domanda, risposto) {
 }
 
 function renderFinale() {
-  $("punteggio").textContent = `${stato.punteggio} / ${DOMANDE.length}`;
-  $("frase-punteggio").textContent = quiz.fraseFinale(stato.punteggio, DOMANDE.length, FRASI_PUNTEGGIO);
+  const totale = quiz.totaleDomande(PARTI);
+  $("punteggio").textContent = `${stato.punteggio} / ${totale}`;
+  $("frase-punteggio").textContent = quiz.fraseFinale(stato.punteggio, totale, FRASI_PUNTEGGIO);
   $("messaggio-finale").textContent = MESSAGGIO_FINALE;
 }
 

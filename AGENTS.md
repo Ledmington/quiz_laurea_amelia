@@ -14,11 +14,11 @@ Sito-quiz per festeggiare la laurea di Amelia. La festeggiata risponde alle doma
 
 | File | Ruolo |
 |---|---|
-| `domande.js` | Tutti i contenuti: titolo, `NOME`, `CODICE_FESTEGGIATA`, `FRASI_PUNTEGGIO`, `STICKER`, `MESSAGGIO_FINALE`, `DOMANDE`. È il file che modifica una persona non tecnica: mantienilo semplice e ben commentato. |
-| `quiz.js` | Logica pura: ogni azione (`inizia`, `rispondi`, `avanti`) riceve lo stato e restituisce il nuovo stato, o `null` se non è permessa. Niente DOM né Firebase. |
+| `domande.js` | Tutti i contenuti: titolo, `NOME`, `CODICE_FESTEGGIATA`, `FRASI_PUNTEGGIO`, `STICKER`, `MESSAGGIO_FINALE`, `PARTI` (ognuna con titolo, descrizione e domande). È il file che modifica una persona non tecnica: mantienilo semplice e ben commentato. |
+| `quiz.js` | Logica pura: ogni azione (`inizia`, `via`, `rispondi`, `giudica`, `avanti`, `ricomincia`) riceve lo stato e restituisce il nuovo stato, o `null` se non è permessa. Niente DOM né Firebase. |
 | `sync.js` | Unico punto che parla con Firebase: stato condiviso, presenza degli spettatori, controllo della configurazione. |
 | `app.js` | Interfaccia: ruoli, schermate, eventi. `render()` è l'unico punto che disegna la pagina, per entrambi i ruoli, a partire dallo stato ricevuto dal database. |
-| `asset/` | Immagini: la foto in cima e gli sticker del carosello. |
+| `asset/` | Immagini: la foto in cima, gli sticker del carosello, le facce e gli screenshot delle domande. |
 | `coriandoli.js`, `sfondo.js` | Effetti grafici: coriandoli su canvas, carosello di sticker sullo sfondo. |
 | `firebase-config.js` | Configurazione del progetto Firebase. Non è segreta e **deve** restare nel repository, altrimenti il sito pubblicato non si collega. |
 | `database.rules.json` | Regole del Realtime Database. Si pubblicano a mano dalla console Firebase: non vengono applicate dal deploy. |
@@ -29,10 +29,18 @@ Sito-quiz per festeggiare la laurea di Amelia. La festeggiata risponde alle doma
 - Gli spettatori leggono soltanto. Si registrano in `quiz/spettatori/{id}` con `onDisconnect().remove()`, così la festeggiata vede quanti sono.
 - Il ruolo sta in `data-ruolo` sul `<body>` (e in `sessionStorage`, per sopravvivere ai ricaricamenti). La visibilità legata al ruolo la gestisce il CSS: marca gli elementi con `solo-festeggiata`, `solo-spettatore` o `solo-dentro` invece di mostrarli e nasconderli da JS. "Esci" cancella il ruolo e smette di ascoltare il database, ma non tocca mai il quiz.
 
+## Parti e domande
+
+Il quiz è diviso in parti (`PARTI` in `domande.js`); quelle senza domande vengono saltate. Prima di ogni parte c'è la fase `intro`, da cui la festeggiata parte con "Via!". Il punteggio è unico su tutto il quiz.
+
+Il tipo di domanda si deduce dalla forma, non da un campo:
+- **a scelta multipla**: ha `risposte` e `corretta` → la festeggiata tocca una risposta (`rispondi`);
+- **a voce**: ha `risposta` (testo) e di solito `immagine` → la festeggiata risponde ad alta voce e preme ✅/❌ (`giudica`). `dettaglio` facoltativo: un'altra immagine, o `{ x, y, zoom }` per ingrandire `immagine`; dopo la risposta si mostra l'immagine intera.
+
 Forma di `quiz/stato`:
 
 ```js
-{ fase: "attesa" | "domanda" | "finale", indice, punteggio, rispostaScelta?, aggiornato }
+{ fase: "attesa" | "intro" | "domanda" | "finale", parte, indice, punteggio, rispostaScelta?, indovinato?, aggiornato }
 ```
 
 **Se cambi questa forma, aggiorna anche `database.rules.json`** (rifiuta i campi sconosciuti) e ricorda all'utente di ripubblicare le regole nella console.

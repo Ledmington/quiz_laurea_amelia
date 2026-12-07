@@ -23,10 +23,8 @@ export function connetti(config) {
     },
 
     scriviStato(stato) {
-      const { rispostaScelta, ...resto } = stato;
-      const dati = { ...resto, aggiornato: serverTimestamp() };
-      if (rispostaScelta != null) dati.rispostaScelta = rispostaScelta;
-      return set(refStato, dati);
+      const dati = Object.fromEntries(Object.entries(stato).filter(([, v]) => v != null));
+      return set(refStato, { ...dati, aggiornato: serverTimestamp() });
     },
 
     ascoltaNumeroSpettatori(callback) {

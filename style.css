@@ -113,6 +113,14 @@ header {
 
 .alloro { font-size: 1.6rem; margin-top: 8px; }
 
+/* Durante le domande la testata si rimpicciolisce, per lasciare spazio alle immagini. */
+body[data-fase="domanda"] .ritratto { padding: 4px 6px 2px; border-width: 3px; border-radius: 14px; }
+body[data-fase="domanda"] .ritratto img { height: 56px; }
+body[data-fase="domanda"] .tocco { font-size: 1.4rem; top: -12px; right: -10px; }
+body[data-fase="domanda"] .alloro { display: none; }
+body[data-fase="domanda"] h1 { font-size: 1.1rem; margin: 6px 0 4px; }
+body[data-fase="domanda"] header { margin: 0 0 10px; }
+
 h1 {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.6rem;
@@ -245,6 +253,39 @@ h2 {
 }
 
 .risposte { display: flex; flex-direction: column; gap: 10px; }
+.risposte:empty { display: none; }
+
+.figura {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0 16px;
+  overflow: hidden;
+  border: 3px solid var(--oro);
+  border-radius: 14px;
+  line-height: 0;
+  background: #fff;
+}
+.figura img {
+  max-width: 100%;
+  max-height: 45vh;
+  transition: transform 1.2s ease-in-out;
+}
+.figura img.senza-transizione { transition: none; }
+
+.giudizio { display: flex; gap: 10px; }
+.giudizio .btn { padding: 14px 8px; white-space: nowrap; }
+.btn-giusto { background: var(--verde); box-shadow: 0 4px 0 #1d5c39; }
+.btn-giusto:active { box-shadow: 0 1px 0 #1d5c39; }
+.btn-sbagliato { background: var(--errore); box-shadow: 0 4px 0 #8e2a20; }
+.btn-sbagliato:active { box-shadow: 0 1px 0 #8e2a20; }
+
+.rivelazione {
+  margin: 8px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--rosso);
+}
 
 .risposta {
   padding: 14px 16px;

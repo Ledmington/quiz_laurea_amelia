@@ -1,35 +1,69 @@
 // Funzioni pure: ogni azione restituisce il nuovo stato, o null se non è permessa.
+// Una domanda con l'elenco `risposte` è a scelta multipla; senza, è a voce e la festeggiata
+// dice se ha indovinato.
 
-export const STATO_INIZIALE = Object.freeze({ fase: "attesa", indice: 0, punteggio: 0 });
+export const STATO_INIZIALE = Object.freeze({ fase: "attesa", parte: 0, indice: 0, punteggio: 0 });
 
-export function normalizza(stato, domande) {
+export const aScelta = (domanda) => Array.isArray(domanda.risposte);
+
+export const domandaCorrente = (stato, parti) => parti[stato.parte]?.domande[stato.indice];
+
+export const totaleDomande = (parti) => parti.reduce((n, p) => n + p.domande.length, 0);
+
+export function normalizza(stato, parti) {
   if (!stato) return STATO_INIZIALE;
-  if (stato.fase === "domanda" && !domande[stato.indice]) return STATO_INIZIALE;
-  return stato;
+  const s = { parte: 0, ...stato };
+  if (s.fase === "intro" && !parti[s.parte]) return STATO_INIZIALE;
+  if (s.fase === "domanda" && !domandaCorrente(s, parti)) return STATO_INIZIALE;
+  return s;
 }
 
-export const haRisposto = (stato) => stato.rispostaScelta != null;
+export const haRisposto = (stato) => stato.rispostaScelta != null || stato.indovinato != null;
 
-export const eUltima = (stato, domande) => stato.indice + 1 >= domande.length;
+export function eGiusta(stato, domanda) {
+  return aScelta(domanda) ? stato.rispostaScelta === domanda.corretta : stato.indovinato === true;
+}
+
+export const eUltimaDellaParte = (stato, parti) => stato.indice + 1 >= parti[stato.parte].domande.length;
+
+export const eUltimaParte = (stato, parti) => stato.parte + 1 >= parti.length;
 
 export const ricomincia = () => STATO_INIZIALE;
 
-export function inizia() {
-  return { fase: "domanda", indice: 0, punteggio: 0 };
+export function inizia(_stato, parti) {
+  if (!parti.length) return null;
+  return { fase: "intro", parte: 0, indice: 0, punteggio: 0 };
 }
 
-export function rispondi(stato, scelta, domande) {
-  if (stato.fase !== "domanda" || haRisposto(stato)) return null;
-  const giusta = scelta === domande[stato.indice].corretta;
-  return { ...stato, rispostaScelta: scelta, punteggio: stato.punteggio + (giusta ? 1 : 0) };
+export function via(stato) {
+  if (stato.fase !== "intro") return null;
+  return { fase: "domanda", parte: stato.parte, indice: 0, punteggio: stato.punteggio };
 }
 
-export function avanti(stato, domande) {
+function conRisposta(stato, parti, campi) {
+  const nuovo = { ...stato, ...campi };
+  const giusta = eGiusta(nuovo, domandaCorrente(stato, parti));
+  return { ...nuovo, punteggio: stato.punteggio + (giusta ? 1 : 0) };
+}
+
+export function rispondi(stato, scelta, parti) {
+  const d = domandaCorrente(stato, parti);
+  if (stato.fase !== "domanda" || haRisposto(stato) || !aScelta(d)) return null;
+  return conRisposta(stato, parti, { rispostaScelta: scelta });
+}
+
+export function giudica(stato, indovinato, parti) {
+  const d = domandaCorrente(stato, parti);
+  if (stato.fase !== "domanda" || haRisposto(stato) || aScelta(d)) return null;
+  return conRisposta(stato, parti, { indovinato });
+}
+
+export function avanti(stato, parti) {
   if (stato.fase !== "domanda" || !haRisposto(stato)) return null;
-  const { indice, punteggio } = stato;
-  return eUltima(stato, domande)
-    ? { fase: "finale", indice, punteggio }
-    : { fase: "domanda", indice: indice + 1, punteggio };
+  const { parte, indice, punteggio } = stato;
+  if (!eUltimaDellaParte(stato, parti)) return { fase: "domanda", parte, indice: indice + 1, punteggio };
+  if (!eUltimaParte(stato, parti)) return { fase: "intro", parte: parte + 1, indice: 0, punteggio };
+  return { fase: "finale", parte, indice, punteggio };
 }
 
 export function fraseFinale(punteggio, totale, fasce) {
