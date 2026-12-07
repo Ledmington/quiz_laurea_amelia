@@ -1,0 +1,55 @@
+# AGENTS.md
+
+Sito-quiz per festeggiare la laurea di Amelia. La festeggiata risponde alle domande dal suo telefono, gli spettatori seguono in diretta dai loro. Il sito è statico su GitHub Pages; la sincronizzazione passa da Firebase Realtime Database.
+
+## Vincoli
+
+- **Niente build, framework o dipendenze npm.** Solo HTML, CSS e moduli ES caricati direttamente dal browser. L'SDK Firebase si importa dalla CDN `gstatic.com` con la versione fissata in `sync.js`.
+- **Tutto in italiano**: testi dell'interfaccia, nomi di variabili e funzioni, commenti, messaggi di commit.
+- **Pensato per il telefono**: va verificato a 375–390 px di larghezza, bottoni grandi.
+- **Commenti solo dove spiegano qualcosa di non ovvio.** Niente separatori decorativi né commenti che ripetono il codice.
+- Il testo dinamico va inserito con `textContent`, mai con `innerHTML`.
+
+## Struttura
+
+| File | Ruolo |
+|---|---|
+| `domande.js` | Tutti i contenuti: titolo, `NOME`, `CODICE_FESTEGGIATA`, `FRASI_PUNTEGGIO`, `STICKER`, `MESSAGGIO_FINALE`, `DOMANDE`. È il file che modifica una persona non tecnica: mantienilo semplice e ben commentato. |
+| `quiz.js` | Logica pura: ogni azione (`inizia`, `rispondi`, `avanti`) riceve lo stato e restituisce il nuovo stato, o `null` se non è permessa. Niente DOM né Firebase. |
+| `sync.js` | Unico punto che parla con Firebase: stato condiviso, presenza degli spettatori, controllo della configurazione. |
+| `app.js` | Interfaccia: ruoli, schermate, eventi. `render()` è l'unico punto che disegna la pagina, per entrambi i ruoli, a partire dallo stato ricevuto dal database. |
+| `coriandoli.js`, `sfondo.js` | Effetti grafici: coriandoli su canvas, carosello di sticker sullo sfondo. |
+| `firebase-config.js` | Configurazione del progetto Firebase. Non è segreta e **deve** restare nel repository, altrimenti il sito pubblicato non si collega. |
+| `database.rules.json` | Regole del Realtime Database. Si pubblicano a mano dalla console Firebase: non vengono applicate dal deploy. |
+
+## Flusso dei dati
+
+- La festeggiata non modifica mai il DOM direttamente. `esegui(azione)` calcola il nuovo stato con `quiz.js` e lo scrive su `quiz/stato`; lo ridisegna `onValue`, come per gli spettatori.
+- Gli spettatori leggono soltanto. Si registrano in `quiz/spettatori/{id}` con `onDisconnect().remove()`, così la festeggiata vede quanti sono.
+- Il ruolo vive in `sessionStorage`. "Esci" lo cancella e smette di ascoltare il database, ma non tocca mai il quiz.
+
+Forma di `quiz/stato`:
+
+```js
+{ fase: "attesa" | "domanda" | "finale", indice, punteggio, rispostaScelta?, aggiornato }
+```
+
+**Se cambi questa forma, aggiorna anche `database.rules.json`** (rifiuta i campi sconosciuti) e ricorda all'utente di ripubblicare le regole nella console.
+
+## Provare
+
+```bash
+python3 -m http.server 8000   # poi http://localhost:8000, in due finestre: festeggiata + spettatore
+```
+
+Il sito va aperto da un server: con `file://` i moduli ES non si caricano. Per i test automatici senza toccare il database vero, si può sostituire Firebase con un modulo finto in memoria usando un `<script type="importmap">` che rimappa i due URL `gstatic.com`. `quiz.js` si può testare direttamente con Node.
+
+Non scrivere sul database reale per fare prove: è lo stesso usato alla festa.
+
+## Sicurezza
+
+Il codice segreto si controlla nel browser e si legge nel sorgente: è una scelta voluta per una festa tra amici. Non spostare la configurazione Firebase fuori dal repository per "nasconderla", perché non serve. Quello che protegge il database sono le regole.
+
+## Deploy
+
+GitHub Pages con "Deploy from a branch" dal branch `master`, cartella `/ (root)`, senza CI. Ogni push su `master` pubblica il sito dopo 1–2 minuti.
