@@ -28,6 +28,46 @@ body {
   min-height: 100vh;
 }
 
+.sfondo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.35;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.sfondo-riga { height: 150px; }
+.sfondo-binario {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: scorri linear infinite;
+  will-change: transform;
+}
+.sfondo-binario img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  margin: 10px 0;
+  transform: rotate(var(--rotazione));
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+}
+@keyframes scorri {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sfondo-binario { animation: none; }
+}
+
+header, main {
+  position: relative;
+  z-index: 1;
+}
+
 #coriandoli {
   position: fixed;
   inset: 0;
@@ -78,7 +118,7 @@ h1 {
   font-size: 1.6rem;
   margin: 4px 0 8px;
   color: var(--oro);
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 12px rgba(0, 0, 0, 0.5);
 }
 
 .badge {

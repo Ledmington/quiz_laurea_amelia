@@ -16,6 +16,13 @@ export const FRASI_PUNTEGGIO = [
   { minimo: 0, frase: "Per fortuna la laurea l'hai già presa! 😂" },
 ];
 
+// Immagini che scorrono sullo sfondo (aggiungi o togli file a piacere)
+export const STICKER = [
+  "sticker1.png", "sticker2.png", "sticker3.png",
+  "sticker4.png", "sticker5.png", "sticker6.png",
+  "sticker7.png", "sticker8.png", "sticker9.png",
+];
+
 // Messaggio di auguri mostrato alla fine (puoi andare a capo liberamente)
 export const MESSAGGIO_FINALE = `Congratulazioni Dottoressa! 🎓
 
