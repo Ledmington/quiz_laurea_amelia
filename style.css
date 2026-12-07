@@ -144,6 +144,22 @@ main {
 .btn-secondario { background: var(--oro); color: var(--testo); box-shadow: 0 4px 0 #a07a1f; }
 .btn-secondario:active { box-shadow: 0 1px 0 #a07a1f; }
 
+.comandi {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn-piccolo {
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  border: 1px solid var(--oro);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--oro-chiaro);
+  cursor: pointer;
+}
+
 .btn-link {
   margin-top: 16px;
   background: none;

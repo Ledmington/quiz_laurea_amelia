@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getDatabase, ref, set, push, onValue, onDisconnect, serverTimestamp,
+  getDatabase, ref, set, push, remove, onValue, onDisconnect, serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const CAMPI_OBBLIGATORI = ["apiKey", "projectId", "appId", "databaseURL"];
@@ -34,12 +34,18 @@ export function connetti(config) {
     },
 
     // Ci si ri-registra a ogni riconnessione; il nodo sparisce alla disconnessione.
+    // Restituisce la funzione per smettere di essere spettatore.
     registraSpettatore() {
       const mioRef = push(refSpettatori);
-      return onValue(ref(db, ".info/connected"), (snap) => {
+      const smetti = onValue(ref(db, ".info/connected"), (snap) => {
         if (snap.val() !== true) return;
         onDisconnect(mioRef).remove().then(() => set(mioRef, serverTimestamp()));
       });
+      return () => {
+        smetti();
+        onDisconnect(mioRef).cancel();
+        remove(mioRef);
+      };
     },
   };
 }

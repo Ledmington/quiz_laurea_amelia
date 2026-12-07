@@ -33,11 +33,12 @@ const sync = connetti(firebaseConfig);
 let ruolo = null; // "festeggiata" | "spettatore"
 let stato = quiz.STATO_INIZIALE;
 let ultimaFase = null; // i coriandoli partono solo entrando nel finale
+let ascolti = []; // funzioni per smettere di ascoltare il database all'uscita
 
 const isFesteggiata = () => ruolo === "festeggiata";
 
 function avviaAscolto() {
-  sync.ascoltaStato(
+  return sync.ascoltaStato(
     (dati) => {
       stato = quiz.normalizza(dati, DOMANDE);
       render();
@@ -63,18 +64,32 @@ function entra(nuovoRuolo) {
   ruolo = nuovoRuolo;
   sessionStorage.setItem("ruolo", ruolo);
   visibile($("badge-spettatore"), !isFesteggiata());
+  visibile($("comandi"), true);
+  visibile($("btn-reset"), isFesteggiata());
 
   if (isFesteggiata()) {
-    sync.ascoltaNumeroSpettatori((n) => {
+    ascolti.push(sync.ascoltaNumeroSpettatori((n) => {
       const badge = $("badge-spettatori");
       badge.textContent = n === 1 ? "👀 1 amico ti sta guardando" : `👀 ${n} amici ti stanno guardando`;
       visibile(badge, n > 0);
-    });
+    }));
   } else {
-    sync.registraSpettatore();
+    ascolti.push(sync.registraSpettatore());
   }
-  avviaAscolto();
+  ascolti.push(avviaAscolto());
 }
+
+function esci() {
+  ascolti.forEach((smetti) => smetti());
+  ascolti = [];
+  ruolo = null;
+  stato = quiz.STATO_INIZIALE;
+  ultimaFase = null;
+  sessionStorage.removeItem("ruolo");
+  for (const id of ["badge-spettatore", "badge-spettatori", "comandi"]) visibile($(id), false);
+  mostra("ruolo");
+}
+
 
 $("btn-festeggiata").addEventListener("click", () => {
   $("input-codice").value = "";
@@ -106,9 +121,13 @@ $("risposte").addEventListener("click", (e) => {
 
 $("btn-avanti").addEventListener("click", () => esegui(quiz.avanti, DOMANDE));
 
-$("btn-ricomincia").addEventListener("click", () => {
+const chiediRicomincia = () => {
   if (confirm("Vuoi davvero ricominciare il quiz da capo?")) esegui(() => quiz.STATO_INIZIALE);
-});
+};
+$("btn-ricomincia").addEventListener("click", chiediRicomincia);
+$("btn-reset").addEventListener("click", chiediRicomincia);
+
+$("btn-esci").addEventListener("click", esci);
 
 const RENDER = {
   attesa: renderAttesa,
