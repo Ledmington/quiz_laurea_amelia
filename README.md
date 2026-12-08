@@ -11,7 +11,7 @@
 
 ## Usarlo alla festa
 
-- **Gli amici** aprono il link e scelgono **"Guardo e basta 👀"**: vedono tutto in diretta.
+- **Gli amici** aprono il link e scelgono **"Guardo e basta 👀"**: vedono tutto in diretta e hanno in fondo allo schermo un soundboard per fare casino.
 - **Amelia** sceglie **"Sono Amelia 🎓"**, inserisce il codice segreto e preme **Inizia il quiz!** Prima di ogni parte preme **Via!**
 - Nelle parti 2 e 3 Amelia risponde **ad alta voce**, poi preme **✅ Indovinato** o **❌ Sbagliato** sul suo telefono: a quel punto tutti vedono la risposta giusta.
 - **🔄 Ricomincia** (solo Amelia) riporta il quiz all'inizio per tutti.

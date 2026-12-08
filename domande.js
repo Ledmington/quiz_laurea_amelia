@@ -23,6 +23,23 @@ export const STICKER = [
   "asset/sticker7.png", "asset/sticker8.png", "asset/sticker9.png",
 ];
 
+// Soundboard in fondo allo schermo degli spettatori: il suono parte sul telefono di chi lo preme.
+// I suoni già pronti sono: peto, rutto, campanello, corvo, trombetta, tromboneTriste,
+// badumTss, vineBoom, applausi.
+// Puoi aggiungere i tuoi file audio (mp3) mettendoli nella cartella asset/suoni/, così:
+//   { emoji: "😐", nome: "Bruh", file: "asset/suoni/bruh.mp3" },
+export const SOUNDBOARD = [
+  { emoji: "💨", nome: "Peto", suono: "peto" },
+  { emoji: "🛎️", nome: "Ding", suono: "campanello" },
+  { emoji: "🐦‍⬛", nome: "Corvo", suono: "corvo" },
+  { emoji: "🤢", nome: "Rutto", suono: "rutto" },
+  { emoji: "📯", nome: "Trombetta", suono: "trombetta" },
+  { emoji: "🎺", nome: "Womp womp", suono: "tromboneTriste" },
+  { emoji: "🥁", nome: "Ba-dum-tss", suono: "badumTss" },
+  { emoji: "💥", nome: "Vine boom", suono: "vineBoom" },
+  { emoji: "👏", nome: "Applausi", suono: "applausi" },
+];
+
 // Messaggio di auguri mostrato alla fine (puoi andare a capo liberamente)
 export const MESSAGGIO_FINALE = `Congratulazioni Dottoressa! 🎓
 

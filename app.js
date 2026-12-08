@@ -1,11 +1,12 @@
 import { firebaseConfig } from "./firebase-config.js";
 import {
-  TITOLO, NOME, CODICE_FESTEGGIATA, MESSAGGIO_FINALE, FRASI_PUNTEGGIO, PARTI as TUTTE_LE_PARTI, STICKER,
+  TITOLO, NOME, CODICE_FESTEGGIATA, MESSAGGIO_FINALE, FRASI_PUNTEGGIO, PARTI as TUTTE_LE_PARTI, STICKER, SOUNDBOARD,
 } from "./domande.js";
 import * as quiz from "./quiz.js";
 import { connetti, erroreConfigurazione } from "./sync.js";
 import { lanciaCoriandoli } from "./coriandoli.js";
 import { creaSfondo } from "./sfondo.js";
+import { riproduci } from "./suoni.js";
 
 const $ = (id) => document.getElementById(id);
 const SCHERMATE = ["errore", "ruolo", "codice", "attesa", "intro", "domanda", "finale"];
@@ -25,6 +26,24 @@ $("titolo").textContent = TITOLO;
 for (const el of document.querySelectorAll(".nome")) el.textContent = NOME;
 $("foto").alt = NOME;
 creaSfondo($("sfondo"), STICKER);
+creaSoundboard();
+
+function creaSoundboard() {
+  $("soundboard").replaceChildren(...SOUNDBOARD.map((voce) => {
+    const b = document.createElement("button");
+    b.className = "tasto-suono";
+    const emoji = document.createElement("span");
+    emoji.textContent = voce.emoji;
+    b.append(emoji, voce.nome);
+    b.addEventListener("click", () => {
+      riproduci(voce);
+      b.classList.remove("suona");
+      b.offsetWidth;
+      b.classList.add("suona");
+    });
+    return b;
+  }));
+}
 
 const problemaConfig = erroreConfigurazione(firebaseConfig);
 if (problemaConfig) {

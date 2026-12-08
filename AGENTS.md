@@ -14,12 +14,13 @@ Sito-quiz per festeggiare la laurea di Amelia. La festeggiata risponde alle doma
 
 | File | Ruolo |
 |---|---|
-| `domande.js` | Tutti i contenuti: titolo, `NOME`, `CODICE_FESTEGGIATA`, `FRASI_PUNTEGGIO`, `STICKER`, `MESSAGGIO_FINALE`, `PARTI` (ognuna con titolo, descrizione e domande). È il file che modifica una persona non tecnica: mantienilo semplice e ben commentato. |
+| `domande.js` | Tutti i contenuti: titolo, `NOME`, `CODICE_FESTEGGIATA`, `FRASI_PUNTEGGIO`, `STICKER`, `SOUNDBOARD`, `MESSAGGIO_FINALE`, `PARTI` (ognuna con titolo, descrizione e domande). È il file che modifica una persona non tecnica: mantienilo semplice e ben commentato. |
 | `quiz.js` | Logica pura: ogni azione (`inizia`, `via`, `rispondi`, `giudica`, `avanti`, `ricomincia`) riceve lo stato e restituisce il nuovo stato, o `null` se non è permessa. Niente DOM né Firebase. |
 | `sync.js` | Unico punto che parla con Firebase: stato condiviso, presenza degli spettatori, controllo della configurazione. |
 | `app.js` | Interfaccia: ruoli, schermate, eventi. `render()` è l'unico punto che disegna la pagina, per entrambi i ruoli, a partire dallo stato ricevuto dal database. |
 | `asset/` | Immagini: la foto in cima, gli sticker del carosello, le facce e gli screenshot delle domande. |
 | `coriandoli.js`, `sfondo.js` | Effetti grafici: coriandoli su canvas, carosello di sticker sullo sfondo. |
+| `suoni.js` | Soundboard degli spettatori: suoni sintetizzati con la Web Audio API (`SINTESI`) o file audio da `asset/suoni/`. Suonano solo sul telefono di chi preme, niente database. |
 | `firebase-config.js` | Configurazione del progetto Firebase. Non è segreta e **deve** restare nel repository, altrimenti il sito pubblicato non si collega. |
 | `database.rules.json` | Regole del Realtime Database. Si pubblicano a mano dalla console Firebase: non vengono applicate dal deploy. |
 
@@ -51,7 +52,7 @@ Forma di `quiz/stato`:
 python3 -m http.server 8000   # poi http://localhost:8000, in due finestre: festeggiata + spettatore
 ```
 
-Il sito va aperto da un server: con `file://` i moduli ES non si caricano. Per i test automatici senza toccare il database vero, si può sostituire Firebase con un modulo finto in memoria usando un `<script type="importmap">` che rimappa i due URL `gstatic.com`. `quiz.js` si può testare direttamente con Node.
+Il sito va aperto da un server: con `file://` i moduli ES non si caricano. Per i test automatici senza toccare il database vero, si può sostituire Firebase con un modulo finto in memoria usando un `<script type="importmap">` che rimappa i due URL `gstatic.com`. `quiz.js` si può testare direttamente con Node. I suoni si verificano renderizzandoli con un `OfflineAudioContext` (picco sotto 1, niente silenzio).
 
 Non scrivere sul database reale per fare prove: è lo stesso usato alla festa.
 
