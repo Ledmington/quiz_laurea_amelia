@@ -149,11 +149,6 @@ export const PARTI = [
         immagine: "asset/domande/pokemon-maractus.png",
         risposta: "Maractus 🌵",
       },
-      {
-        testo: "Da dove è preso questo screenshot?",
-        immagine: "asset/domande/your-name.png",
-        risposta: "Your Name",
-      },
     ],
   },
   {
@@ -213,6 +208,11 @@ export const PARTI = [
         immagine: "asset/film/pianeta-tesoro.png",
         dettaglio: "asset/film/pianeta-tesoro-dettaglio.png",
         risposta: "Il pianeta del tesoro",
+      },
+      {
+        immagine: "asset/film/your-name.png",
+        dettaglio: "asset/film/your-name-dettaglio.png",
+        risposta: "Your Name",
       },
     ],
   },
