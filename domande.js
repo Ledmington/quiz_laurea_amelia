@@ -57,103 +57,126 @@ Siamo fierissimi di te. Ora si festeggia! 🥂`;
 // e ricordati la virgola tra un blocco e l'altro.
 export const PARTI = [
   {
-    titolo: "Il percorso di studi",
-    descrizione: "Domande a scelta multipla: tocca la risposta giusta!",
+    titolo: "Le domande degli amici",
+    descrizione: "Rispondi ad alta voce, poi premi ✅ se hai indovinato o ❌ se hai sbagliato. Niente bugie!",
     domande: [
       {
-        testo: "Quanti caffè sono serviti, in totale, per arrivare a questa laurea?",
-        risposte: ["Una cinquantina", "Qualche centinaio", "Abbastanza da far salire le azioni di una torrefazione", "Non bevo caffè (bugia)"],
-        corretta: 2,
-        commento: "Il bar dell'università ti dedicherà una targa. ☕",
+        testo: "Chi ha inventato il nome Mangoh? E da cosa viene?",
+        risposta: "La Dani! All'uscita ragazze dalla Gaia a Bologna, quella sera aveva voglia di mango 🥭",
       },
       {
-        testo: "Qual è la frase pronunciata più spesso durante la sessione d'esami?",
-        risposte: ["\"Domani inizio a studiare sul serio\"", "\"Ho tutto sotto controllo\"", "\"Ma questo era nel programma?!\"", "Tutte le precedenti"],
-        corretta: 3,
-        commento: "Un grande classico, valido in tutte le università del mondo.",
+        testo: "Chi ha inventato il soprannome Capitan Malloc?",
+        risposta: "Amelia!", // da verificare
       },
       {
-        testo: "Cosa fa un vero studente quando mancano 3 giorni all'esame?",
-        risposte: ["Ripassa con calma", "Riordina la scrivania, l'armadio e la cantina", "Scopre che il libro ha altri 6 capitoli"],
-        corretta: 1,
-        commento: "La procrastinazione produttiva è un'arte. 🧹",
+        testo: "Qual era l'altro soprannome della Dani?",
+        risposta: "Susy Boca de Fuego 🔥",
       },
       {
-        testo: "Il giorno della discussione, quanti minuti prima dell'inizio è salita l'ansia massima?",
-        risposte: ["5 minuti", "30 minuti", "3 mesi", "Quale ansia? Sono una roccia"],
-        corretta: 2,
-        commento: "Ma alla fine è andata alla grande! 💪",
+        testo: "Una volta Malloc ti stava accompagnando a casa e siete finiti in un posto un po' particolare. Quale?",
+        risposta: "Il cimitero di Rimini 🪦",
       },
       {
-        testo: "Qual è il vero motivo per cui si fa la tesi?",
-        risposte: ["Per amore della conoscenza", "Per la festa di laurea", "Per la corona d'alloro", "Per smettere di sentirsi chiedere \"quando ti laurei?\""],
-        corretta: 3,
-        commento: "Da oggi la domanda diventa: \"e adesso cosa fai?\" 😅",
+        testo: "Cosa è tecnica per Viroli?",
+        risposta: "L'eccellenza!",
       },
       {
-        testo: "Cosa succede ora che sei Dottoressa?",
-        risposte: ["Tutti dovranno chiamarti \"Dottoressa\"", "Niente più esami… per ora", "Si festeggia fino a domani", "Tutte vere!"],
-        corretta: 3,
-        commento: "E nessuno può dire il contrario. 🎉",
-      },
-
-      // --- Domande stupide di test (cancellale quando hai quelle vere) ---
-      {
-        testo: "Quanto fa 2 + 2?",
-        risposte: ["3", "4", "22", "Dipende dal professore"],
-        corretta: 1,
-        commento: "Le basi della laurea ci sono. 🧮",
+        testo: "Qual è la differenza tra un inner join e un outer join?",
+        risposta: "L'inner join tiene solo le righe che hanno corrispondenza in entrambe le tabelle; l'outer join tiene anche quelle senza corrispondenza, riempiendo il resto con NULL.",
       },
       {
-        testo: "Di che colore era il cavallo bianco di Napoleone?",
-        risposte: ["Marrone", "Nero", "Bianco", "Pezzato"],
-        corretta: 2,
-        commento: "La domanda conteneva un piccolo indizio… 🐴",
+        testo: "Nome e cognome di Totti?",
+        risposta: "Francesco Totti ⚽",
       },
       {
-        testo: "Quante zampe ha una papera?",
-        risposte: ["2", "4", "Nessuna, vola sempre", "Dipende da quanto è arrabbiata"],
-        corretta: 0,
-        commento: "Fonte: lo specchio. 🦆",
+        testo: "Quanti e quali soprannomi ufficiali ha Emanuele Lamagna?",
+        risposta: "Due: Pedoni e Rubba", // da verificare
       },
       {
-        testo: "Se un treno parte da Bologna alle 10:00, a che ora arriva?",
-        risposte: ["Alle 11:00", "Alle 12:30", "Con 40 minuti di ritardo", "Il treno è stato soppresso"],
-        corretta: 2,
-        commento: "Statisticamente la risposta più probabile. 🚆",
+        testo: "Qual è il nome proprio del tipo di Spizzichino?",
+        risposta: "Nessuno lo sa! 🤷",
       },
       {
-        testo: "Quale di questi NON è un formaggio?",
-        risposte: ["Parmigiano", "Gorgonzola", "Mozzarella", "Tesi di laurea"],
-        corretta: 3,
-        commento: "Anche se entrambi richiedono anni di stagionatura. 🧀",
+        testo: "Qual è la differenza tra un'interfaccia e una classe astratta in Java?",
+        risposta: "Nessuno lo sa! 🤷",
+      },
+      {
+        testo: "Chi faceva parte del gruppo dei grattini?",
+        risposta: "Pippo, Rubba, Davide e Luca",
+      },
+      {
+        testo: "Quale animale è stato investito da Frank?",
+        risposta: "Una lepre 🐇",
+      },
+      {
+        testo: "Cosa fa chi si loda?",
+        risposta: "S'imbroda!",
+      },
+      {
+        testo: "Indovina la canzone da questo frame del videoclip!",
+        immagine: "asset/domande/canzone-run-it.png",
+        risposta: "Run It",
+      },
+      {
+        testo: "Indovina la canzone da questo frame del videoclip!",
+        immagine: "asset/domande/canzone-divine.png",
+        risposta: "Divine",
+      },
+      {
+        testo: "Come si chiamano questi pokémon?",
+        immagine: "asset/domande/pokemon-brionne.png",
+        risposta: "Brionne, Primarina e Popplio",
+      },
+      {
+        testo: "Come si chiama questo pokémon?",
+        immagine: "asset/domande/pokemon-maractus.png",
+        risposta: "Maractus 🌵",
+      },
+      {
+        testo: "Da dove è preso questo screenshot?",
+        immagine: "asset/domande/your-name.png",
+        risposta: "Your Name",
       },
     ],
   },
   {
-    titolo: "Chi è?",
-    descrizione: "Guarda la faccia e di' il nome ad alta voce!",
-    domanda: "Come si chiama?",
+    titolo: "Di chi è il soprannome?",
+    descrizione: "Guarda la faccia e di' il soprannome ad alta voce!",
+    domanda: "Qual è il suo soprannome?",
     domande: [
-      // --- Domanda di test (cancellala quando hai quelle vere) ---
-      {
-        immagine: "asset/sticker3.png",
-        risposta: "Amelia!",
-        commento: "Questa era facile. 😏",
-      },
+      { immagine: "asset/facce/pompea.png", risposta: "Pompea (Angelo Parrinello)" },
+      { immagine: "asset/facce/otto.png", risposta: "Otto (Marco Natali)" },
+      { immagine: "asset/facce/nuotolo.png", risposta: "Nuotolo (Gianluca Pasolini)" },
+      { immagine: "asset/facce/uomo-domanda.png", risposta: "L'uomo domanda (Andrea Bianchi)" },
+      { immagine: "asset/facce/johnny.png", risposta: "Johnny (Lorenzo Massone)" },
+      { immagine: "asset/facce/gibuti.png", risposta: "Gibuti (Davide Carità)" },
+      { immagine: "asset/facce/computer.png", risposta: "Computer (Brigo)" },
+      { immagine: "asset/facce/fedez.png", risposta: "Fedez (Thomas Baldi)" },
+      { immagine: "asset/facce/cinese.png", risposta: "Il cinese (Andrea Giulianelli)" },
+      { immagine: "asset/facce/uomo-gomma.png", risposta: "Uomo gomma (Alex Baiardi)" },
+      { immagine: "asset/facce/biondo.png", risposta: "Biondo (Alex Giorgetti)" },
     ],
   },
   {
     titolo: "Che film è?",
-    descrizione: "Guarda il dettaglio e indovina il film!",
-    domanda: "Da che film viene questo dettaglio?",
+    descrizione: "I tuoi film preferiti: guarda l'immagine e indovina il film!",
+    domanda: "Da che film viene questa immagine?",
     domande: [
-      // --- Domanda di test (cancellala quando hai quelle vere) ---
       {
-        immagine: "asset/amelia.png",
-        dettaglio: { x: 55, y: 22, zoom: 4 },
-        risposta: "Non è un film: è Amelia, la strega che ammalia! 🧙‍♀️",
+        immagine: "asset/film/nightmare.png",
+        dettaglio: "asset/film/nightmare-dettaglio.png",
+        risposta: "Nightmare Before Christmas 🎃",
       },
+      {
+        immagine: "asset/film/sposa-cadavere.png",
+        dettaglio: "asset/film/sposa-cadavere-dettaglio.png",
+        risposta: "La sposa cadavere 💐",
+      },
+      { immagine: "asset/film/howl.png", risposta: "Il castello errante di Howl" },
+      { immagine: "asset/film/kiki.png", risposta: "Kiki - Consegne a domicilio 🧹" },
+      { immagine: "asset/film/shrek.png", risposta: "Shrek" },
+      { immagine: "asset/film/follie-imperatore.png", risposta: "Le follie dell'imperatore 🦙" },
+      { immagine: "asset/film/pianeta-tesoro.png", risposta: "Il pianeta del tesoro" },
     ],
   },
 ];
