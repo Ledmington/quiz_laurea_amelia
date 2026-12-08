@@ -155,17 +155,19 @@ export const PARTI = [
     descrizione: "Guarda la faccia e di' il soprannome ad alta voce!",
     domanda: "Qual è il suo soprannome?",
     domande: [
-      { immagine: "asset/facce/pompea.png", risposta: "Pompea (Angelo Parrinello)" },
-      { immagine: "asset/facce/otto.png", risposta: "Otto (Marco Natali)" },
-      { immagine: "asset/facce/nuotolo.png", risposta: "Nuotolo (Gianluca Pasolini)" },
-      { immagine: "asset/facce/uomo-domanda.png", risposta: "L'uomo domanda (Andrea Bianchi)" },
-      { immagine: "asset/facce/johnny.png", risposta: "Johnny (Lorenzo Massone)" },
-      { immagine: "asset/facce/gibuti.png", risposta: "Gibuti (Davide Carità)" },
-      { immagine: "asset/facce/computer.png", risposta: "Computer (Brigo)" },
-      { immagine: "asset/facce/fedez.png", risposta: "Fedez (Thomas Baldi)" },
-      { immagine: "asset/facce/cinese.png", risposta: "Il cinese (Andrea Giulianelli)" },
-      { immagine: "asset/facce/uomo-gomma.png", risposta: "Uomo gomma (Alex Baiardi)" },
-      { immagine: "asset/facce/biondo.png", risposta: "Biondo (Alex Giorgetti)" },
+      // Per ora si mostra solo il soprannome. Nome e cognome sono nei commenti a fine riga:
+      // per mostrarli di nuovo, rimettili nella risposta, es. "Pompea (Angelo Parrinello)".
+      { immagine: "asset/facce/pompea.png", risposta: "Pompea" }, // Angelo Parrinello
+      { immagine: "asset/facce/otto.png", risposta: "Otto" }, // Marco Natali
+      { immagine: "asset/facce/nuotolo.png", risposta: "Nuotolo" }, // Gianluca Pasolini
+      { immagine: "asset/facce/uomo-domanda.png", risposta: "L'uomo domanda" }, // Andrea Bianchi
+      { immagine: "asset/facce/johnny.png", risposta: "Johnny" }, // Lorenzo Massone
+      { immagine: "asset/facce/gibuti.png", risposta: "Gibuti" }, // Davide Carità
+      { immagine: "asset/facce/computer.png", risposta: "Computer" }, // Brigo
+      { immagine: "asset/facce/fedez.png", risposta: "Fedez" }, // Thomas Baldi
+      { immagine: "asset/facce/cinese.png", risposta: "Il cinese" }, // Andrea Giulianelli
+      { immagine: "asset/facce/uomo-gomma.png", risposta: "Uomo gomma" }, // Alex Baiardi
+      { immagine: "asset/facce/biondo.png", risposta: "Biondo" }, // Alex Giorgetti
     ],
   },
   {
