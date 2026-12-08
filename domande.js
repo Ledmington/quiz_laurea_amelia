@@ -172,11 +172,31 @@ export const PARTI = [
         dettaglio: "asset/film/sposa-cadavere-dettaglio.png",
         risposta: "La sposa cadavere 💐",
       },
-      { immagine: "asset/film/howl.png", risposta: "Il castello errante di Howl" },
-      { immagine: "asset/film/kiki.png", risposta: "Kiki - Consegne a domicilio 🧹" },
-      { immagine: "asset/film/shrek.png", risposta: "Shrek" },
-      { immagine: "asset/film/follie-imperatore.png", risposta: "Le follie dell'imperatore 🦙" },
-      { immagine: "asset/film/pianeta-tesoro.png", risposta: "Il pianeta del tesoro" },
+      {
+        immagine: "asset/film/howl.png",
+        dettaglio: "asset/film/howl-dettaglio.png",
+        risposta: "Il castello errante di Howl",
+      },
+      {
+        immagine: "asset/film/kiki.png",
+        dettaglio: "asset/film/kiki-dettaglio.png",
+        risposta: "Kiki - Consegne a domicilio 🧹",
+      },
+      {
+        immagine: "asset/film/shrek.png",
+        dettaglio: "asset/film/shrek-dettaglio.png",
+        risposta: "Shrek",
+      },
+      {
+        immagine: "asset/film/follie-imperatore.png",
+        dettaglio: "asset/film/follie-imperatore-dettaglio.png",
+        risposta: "Le follie dell'imperatore 🦙",
+      },
+      {
+        immagine: "asset/film/pianeta-tesoro.png",
+        dettaglio: "asset/film/pianeta-tesoro-dettaglio.png",
+        risposta: "Il pianeta del tesoro",
+      },
     ],
   },
 ];
