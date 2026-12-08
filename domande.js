@@ -29,15 +29,14 @@ export const STICKER = [
 // Puoi aggiungere i tuoi file audio (mp3) mettendoli nella cartella asset/suoni/, così:
 //   { emoji: "😐", nome: "Bruh", file: "asset/suoni/bruh.mp3" },
 export const SOUNDBOARD = [
-  { emoji: "💨", nome: "Peto", suono: "peto" },
+  { emoji: "💨", nome: "Peto", file: "asset/suoni/fart.mp3" },
   { emoji: "🛎️", nome: "Ding", suono: "campanello" },
   { emoji: "🐦‍⬛", nome: "Corvo", suono: "corvo" },
-  { emoji: "🤢", nome: "Rutto", suono: "rutto" },
+  { emoji: "🤢", nome: "Rutto", file: "asset/suoni/burp.mp3" },
   { emoji: "📯", nome: "Trombetta", suono: "trombetta" },
   { emoji: "🎺", nome: "Womp womp", suono: "tromboneTriste" },
   { emoji: "🥁", nome: "Ba-dum-tss", suono: "badumTss" },
   { emoji: "💥", nome: "Vine boom", suono: "vineBoom" },
-  { emoji: "👏", nome: "Applausi", suono: "applausi" },
 ];
 
 // Messaggio di auguri mostrato alla fine (puoi andare a capo liberamente)

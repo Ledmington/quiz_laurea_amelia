@@ -247,9 +247,43 @@ function preparaAudio() {
   return contesto;
 }
 
+// I file audio si scaricano subito e si decodificano al primo tocco: così suonano senza ritardo
+// e passano dallo stesso compressore dei suoni sintetizzati.
+const scaricati = new Map();
+const decodificati = new Map();
+
+export function precarica(voci) {
+  for (const { file } of voci) {
+    if (file && !scaricati.has(file)) {
+      scaricati.set(file, fetch(file).then((r) => {
+        if (!r.ok) throw new Error(`${file}: ${r.status}`);
+        return r.arrayBuffer();
+      }));
+    }
+  }
+}
+
+async function suonaFile(file) {
+  const c = preparaAudio();
+  if (!decodificati.has(file)) {
+    precarica([{ file }]);
+    decodificati.set(file, scaricati.get(file).then((dati) => c.decodeAudioData(dati)));
+  }
+  const sorgente = c.createBufferSource();
+  try {
+    sorgente.buffer = await decodificati.get(file);
+  } catch (e) {
+    scaricati.delete(file);
+    decodificati.delete(file);
+    throw e;
+  }
+  sorgente.connect(uscita);
+  sorgente.start();
+}
+
 export function riproduci(voce) {
   if (voce.file) {
-    new Audio(voce.file).play().catch((e) => console.error(e));
+    suonaFile(voce.file).catch((e) => console.error(e));
     return;
   }
   const sintesi = SINTESI[voce.suono];

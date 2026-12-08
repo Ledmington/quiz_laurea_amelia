@@ -6,7 +6,7 @@ import * as quiz from "./quiz.js";
 import { connetti, erroreConfigurazione } from "./sync.js";
 import { lanciaCoriandoli } from "./coriandoli.js";
 import { creaSfondo } from "./sfondo.js";
-import { riproduci } from "./suoni.js";
+import { riproduci, precarica } from "./suoni.js";
 
 const $ = (id) => document.getElementById(id);
 const SCHERMATE = ["errore", "ruolo", "codice", "attesa", "intro", "domanda", "finale"];
@@ -29,6 +29,7 @@ creaSfondo($("sfondo"), STICKER);
 creaSoundboard();
 
 function creaSoundboard() {
+  precarica(SOUNDBOARD);
   $("soundboard").replaceChildren(...SOUNDBOARD.map((voce) => {
     const b = document.createElement("button");
     b.className = "tasto-suono";
