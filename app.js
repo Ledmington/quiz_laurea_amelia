@@ -223,7 +223,7 @@ function renderDomanda() {
   if (risposto) {
     const esito = quiz.eGiusta(stato, d)
       ? (aScelta ? "✅ Giusto!" : "✅ Indovinato!")
-      : (aScelta ? "❌ Sbagliato!" : "❌ Niente da fare!");
+      : "❌ Devi bere! 🍺";
     commento.textContent = `${esito} ${d.commento ?? ""}`;
   }
   visibile(commento, risposto);

@@ -80,24 +80,20 @@ export const PARTI = [
         risposta: "La Dani! All'uscita ragazze dalla Gaia a Bologna, quella sera aveva voglia di mango 🥭",
       },
       {
-        testo: "Chi ha inventato il soprannome Capitan Malloc?",
-        risposta: "Amelia!", // da verificare
-      },
-      {
         testo: "Qual era l'altro soprannome della Dani?",
         risposta: "Susy Boca de Fuego 🔥",
       },
       {
-        testo: "Una volta Malloc ti stava accompagnando a casa e siete finiti in un posto un po' particolare. Quale?",
-        risposta: "Il cimitero di Rimini 🪦",
+        testo: "Qual è la differenza tra un'interfaccia e una classe astratta in Java?",
+        risposta: "Nessuno lo sa! 🤷",
       },
       {
         testo: "Cosa è tecnica per Viroli?",
         risposta: "L'eccellenza!",
       },
       {
-        testo: "Qual è la differenza tra un inner join e un outer join?",
-        risposta: "L'inner join tiene solo le righe che hanno corrispondenza in entrambe le tabelle; l'outer join tiene anche quelle senza corrispondenza, riempiendo il resto con NULL.",
+        testo: "Quale animale è stato investito da Frank?",
+        risposta: "Una lepre 🐇",
       },
       {
         testo: "Nome e cognome di Totti?",
@@ -108,24 +104,28 @@ export const PARTI = [
         risposta: "Due: Pedoni e Rubba", // da verificare
       },
       {
-        testo: "Qual è il nome proprio del tipo di Spizzichino?",
-        risposta: "Nessuno lo sa! 🤷",
+        testo: "Cosa fa chi si loda?",
+        risposta: "S'imbroda!",
       },
       {
-        testo: "Qual è la differenza tra un'interfaccia e una classe astratta in Java?",
-        risposta: "Nessuno lo sa! 🤷",
+        testo: "Qual è la differenza tra un inner join e un outer join?",
+        risposta: "L'inner join tiene solo le righe che hanno corrispondenza in entrambe le tabelle; l'outer join tiene anche quelle senza corrispondenza, riempiendo il resto con NULL.",
       },
       {
         testo: "Chi faceva parte del gruppo dei grattini?",
         risposta: "Pippo, Rubba, Davide e Luca",
       },
       {
-        testo: "Quale animale è stato investito da Frank?",
-        risposta: "Una lepre 🐇",
+        testo: "Chi ha inventato il soprannome Capitan Malloc?",
+        risposta: "Amelia!", // da verificare
       },
       {
-        testo: "Cosa fa chi si loda?",
-        risposta: "S'imbroda!",
+        testo: "Qual è il nome proprio del tipo di Spizzichino?",
+        risposta: "Nessuno lo sa! 🤷",
+      },
+      {
+        testo: "Una volta Malloc ti stava accompagnando a casa e siete finiti in un posto un po' particolare. Quale?",
+        risposta: "Il cimitero di Rimini 🪦",
       },
       {
         testo: "Indovina la canzone da questo frame del videoclip!",
@@ -175,24 +175,9 @@ export const PARTI = [
     domanda: "Da che film viene questa immagine?",
     domande: [
       {
-        immagine: "asset/film/nightmare.png",
-        dettaglio: "asset/film/nightmare-dettaglio.png",
-        risposta: "Nightmare Before Christmas 🎃",
-      },
-      {
-        immagine: "asset/film/sposa-cadavere.png",
-        dettaglio: "asset/film/sposa-cadavere-dettaglio.png",
-        risposta: "La sposa cadavere 💐",
-      },
-      {
         immagine: "asset/film/howl.png",
         dettaglio: "asset/film/howl-dettaglio.png",
         risposta: "Il castello errante di Howl",
-      },
-      {
-        immagine: "asset/film/kiki.png",
-        dettaglio: "asset/film/kiki-dettaglio.png",
-        risposta: "Kiki - Consegne a domicilio 🧹",
       },
       {
         immagine: "asset/film/shrek.png",
@@ -205,14 +190,29 @@ export const PARTI = [
         risposta: "Le follie dell'imperatore 🦙",
       },
       {
+        immagine: "asset/film/kiki.png",
+        dettaglio: "asset/film/kiki-dettaglio.png",
+        risposta: "Kiki - Consegne a domicilio 🧹",
+      },
+      {
         immagine: "asset/film/pianeta-tesoro.png",
         dettaglio: "asset/film/pianeta-tesoro-dettaglio.png",
         risposta: "Il pianeta del tesoro",
       },
       {
+        immagine: "asset/film/sposa-cadavere.png",
+        dettaglio: "asset/film/sposa-cadavere-dettaglio.png",
+        risposta: "La sposa cadavere 💐",
+      },
+      {
         immagine: "asset/film/your-name.png",
         dettaglio: "asset/film/your-name-dettaglio.png",
         risposta: "Your Name",
+      },
+      {
+        immagine: "asset/film/nightmare.png",
+        dettaglio: "asset/film/nightmare-dettaglio.png",
+        risposta: "Nightmare Before Christmas 🎃",
       },
     ],
   },
