@@ -26,6 +26,11 @@
         "id": { ".validate": "newData.isNumber()" },
         "$altro": { ".validate": false }
       },
+      "muto": {
+        ".read": true,
+        ".write": true,
+        ".validate": "newData.isBoolean()"
+      },
       "spettatori": {
         ".read": true,
         "$id": {

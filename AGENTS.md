@@ -28,6 +28,7 @@ Sito-quiz per festeggiare la laurea di Amelia. La festeggiata risponde alle doma
 
 - La festeggiata non modifica mai il DOM direttamente. `esegui(azione)` calcola il nuovo stato con `quiz.js` e lo scrive su `quiz/stato`; lo ridisegna `onValue`, come per gli spettatori.
 - Gli spettatori non scrivono mai lo stato del quiz. Scrivono solo `quiz/suono` (`{ indice, id }`: l'ultimo suono premuto, posizione in `SOUNDBOARD`) e si registrano in `quiz/spettatori/{id}` con `onDisconnect().remove()`, così la festeggiata vede quanti sono.
+- `quiz/muto` (booleano) lo scrive solo la festeggiata: finché è `true` il soundboard tace su tutti i telefoni. "Ricomincia" non lo tocca.
 - Il ruolo sta in `data-ruolo` sul `<body>` (e in `sessionStorage`, per sopravvivere ai ricaricamenti). La visibilità legata al ruolo la gestisce il CSS: marca gli elementi con `solo-festeggiata`, `solo-spettatore` o `solo-dentro` invece di mostrarli e nasconderli da JS. "Esci" cancella il ruolo e smette di ascoltare il database, ma non tocca mai il quiz.
 
 ## Parti e domande

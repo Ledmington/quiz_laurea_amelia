@@ -208,6 +208,15 @@ export const SINTESI = {
 
 let contesto = null;
 let uscita = null;
+let muto = false;
+
+// Agisce sul volume generale: zittisce anche i suoni già partiti.
+export function silenzia(si) {
+  muto = si;
+  if (uscita) uscita.gain.value = volume();
+}
+
+const volume = () => (muto ? 0 : 0.9);
 
 // L'audio si può avviare solo dopo un tocco dell'utente: va chiamata a ogni tocco, perché
 // il telefono può sospenderlo di nuovo (es. schermo bloccato).
@@ -217,7 +226,7 @@ export function preparaAudio() {
     if (navigator.audioSession) navigator.audioSession.type = "playback";
     contesto = new (window.AudioContext || window.webkitAudioContext)();
     uscita = contesto.createGain();
-    uscita.gain.value = 0.9;
+    uscita.gain.value = volume();
     uscita.connect(contesto.createDynamicsCompressor()).connect(contesto.destination);
   }
   if (contesto.state !== "running") contesto.resume();

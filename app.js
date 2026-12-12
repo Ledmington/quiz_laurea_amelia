@@ -6,7 +6,7 @@ import * as quiz from "./quiz.js";
 import { connetti, erroreConfigurazione } from "./sync.js";
 import { lanciaCoriandoli } from "./coriandoli.js";
 import { creaSfondo } from "./sfondo.js";
-import { riproduci, riproduciRemoto, preparaAudio, precarica } from "./suoni.js";
+import { riproduci, riproduciRemoto, preparaAudio, precarica, silenzia } from "./suoni.js";
 
 const $ = (id) => document.getElementById(id);
 const SCHERMATE = ["errore", "ruolo", "codice", "attesa", "intro", "domanda", "finale"];
@@ -60,6 +60,7 @@ const isFesteggiata = () => document.body.dataset.ruolo === "festeggiata";
 let diretta = quiz.STATO_INIZIALE; // lo stato nel database
 let vista = null; // { parte, indice } della domanda che lo spettatore sfoglia, null se segue la diretta
 let stato = diretta; // quello che si disegna: la diretta o la domanda sfogliata
+let muto = false; // la festeggiata ha zittito il soundboard per tutti
 let ultimaFase = null; // i coriandoli partono solo entrando nel finale
 let ascolti = []; // funzioni per smettere di ascoltare il database all'uscita
 
@@ -71,6 +72,7 @@ function entra(ruolo) {
     ? sync.ascoltaNumeroSpettatori(mostraSpettatori)
     : sync.registraSpettatore());
 
+  ascolti.push(sync.ascoltaMuto(mostraMuto));
   ascolti.push(sync.ascoltaSuoni((i) => riproduciRemoto(SOUNDBOARD[i])));
 
   ascolti.push(sync.ascoltaStato(
@@ -116,14 +118,23 @@ function mostraSpettatori(n) {
   visibile(badge, n > 0);
 }
 
+function mostraMuto(si) {
+  muto = si;
+  silenzia(muto);
+  $("soundboard").inert = muto;
+  $("btn-muto").textContent = muto ? "🔊 Riattiva i suoni" : "🔇 Silenzia tutti";
+}
+
+const erroreScrittura = (e) => {
+  console.error(e);
+  alert("Errore di connessione a Firebase: riprova.");
+};
+
 function esegui(azione, ...argomenti) {
   if (!isFesteggiata()) return;
   const nuovo = azione(stato, ...argomenti);
   if (!nuovo) return;
-  sync.scriviStato(nuovo).catch((e) => {
-    console.error(e);
-    alert("Errore di connessione a Firebase: riprova.");
-  });
+  sync.scriviStato(nuovo).catch(erroreScrittura);
 }
 
 document.addEventListener("click", preparaAudio);
@@ -153,6 +164,8 @@ $("btn-esci").addEventListener("click", esci);
 
 $("btn-ricomincia").addEventListener("click", () => $("conferma-ricomincia").showModal());
 $("btn-conferma-ricomincia").addEventListener("click", () => esegui(quiz.ricomincia));
+
+$("btn-muto").addEventListener("click", () => sync.scriviMuto(!muto).catch(erroreScrittura));
 
 $("btn-inizia").addEventListener("click", () => esegui(quiz.inizia, PARTI));
 

@@ -17,6 +17,7 @@ export function connetti(config) {
   const refStato = ref(db, "quiz/stato");
   const refSpettatori = ref(db, "quiz/spettatori");
   const refSuono = ref(db, "quiz/suono");
+  const refMuto = ref(db, "quiz/muto");
   let mioSuono = null;
 
   return {
@@ -43,6 +44,14 @@ export function connetti(config) {
         if (!primo && suono && suono.id !== mioSuono) callback(suono.indice);
         primo = false;
       }, (e) => console.error(e));
+    },
+
+    scriviMuto(muto) {
+      return set(refMuto, muto);
+    },
+
+    ascoltaMuto(callback) {
+      return onValue(refMuto, (snap) => callback(snap.val() === true), (e) => console.error(e));
     },
 
     ascoltaNumeroSpettatori(callback) {

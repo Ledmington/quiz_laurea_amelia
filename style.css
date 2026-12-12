@@ -86,6 +86,7 @@ body[data-ruolo="spettatore"] { padding-bottom: 110px; }
   scrollbar-width: none;
 }
 .soundboard::-webkit-scrollbar { display: none; }
+.soundboard[inert] .tasto-suono { opacity: 0.35; }
 .tasto-suono {
   flex: 0 0 auto;
   width: 72px;
@@ -237,6 +238,7 @@ body:not([data-ruolo="spettatore"]) .solo-spettatore { display: none !important;
 
 .comandi {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
   margin-top: 8px;
