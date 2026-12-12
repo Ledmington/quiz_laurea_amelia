@@ -329,6 +329,10 @@ h2 {
   color: var(--rosso);
 }
 
+.sbircia { margin-top: 12px; color: #7a6a5a; }
+.sbircia summary { padding: 12px; cursor: pointer; }
+.sbircia p { margin: 0; font-weight: 700; color: var(--rosso); }
+
 .risposta {
   padding: 14px 16px;
   font-size: 1.05rem;

@@ -38,6 +38,8 @@ Il tipo di domanda si deduce dalla forma, non da un campo:
 - **a scelta multipla**: ha `risposte` e `corretta` → la festeggiata tocca una risposta (`rispondi`);
 - **a voce**: ha `risposta` (testo) e di solito `immagine` → la festeggiata risponde ad alta voce e preme ✅/❌ (`giudica`). `dettaglio` facoltativo: un'altra immagine, o `{ x, y, zoom }` per ingrandire `immagine`; dopo la risposta si mostra l'immagine intera.
 
+Prima che la festeggiata risponda, gli spettatori possono aprire il menu "Sbircia la risposta" (`#sbircia`); dopo, la risposta compare a tutti.
+
 Forma di `quiz/stato`:
 
 ```js

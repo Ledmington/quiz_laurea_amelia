@@ -184,6 +184,12 @@ function renderDomanda() {
   $("rivelazione").textContent = aScelta ? "" : d.risposta ?? "";
   visibile($("rivelazione"), !aScelta && risposto);
 
+  // Si richiude a ogni nuova domanda, per non svelarne subito la risposta.
+  const soluzione = (aScelta ? d.risposte[d.corretta] : d.risposta) ?? "";
+  if (risposto || $("soluzione").textContent !== soluzione) $("sbircia").open = false;
+  $("soluzione").textContent = soluzione;
+  visibile($("sbircia"), !risposto);
+
   const commento = $("commento");
   if (risposto) {
     const esito = quiz.eGiusta(stato, d)
