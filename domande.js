@@ -24,19 +24,18 @@ export const STICKER = [
 ];
 
 // Soundboard in fondo allo schermo degli spettatori: il suono parte su tutti i telefoni, anche su quello di Amelia.
-// I suoni già pronti sono: peto, rutto, campanello, corvo, trombetta, tromboneTriste,
+// I suoni già pronti sono: peto, rutto, campanello, trombetta, tromboneTriste,
 // badumTss, vineBoom, applausi.
 // Puoi aggiungere i tuoi file audio (mp3) mettendoli nella cartella asset/suoni/, così:
-//   { emoji: "😐", nome: "Bruh", file: "asset/suoni/bruh.mp3" },
+//   { emoji: "🐱", nome: "Miao", file: "asset/suoni/miao.mp3" },
 export const SOUNDBOARD = [
   { emoji: "💨", nome: "Peto", file: "asset/suoni/fart.mp3" },
-  { emoji: "🛎️", nome: "Ding", suono: "campanello" },
-  { emoji: "🐦‍⬛", nome: "Corvo", suono: "corvo" },
+  { emoji: "🛎️", nome: "Ding", file: "asset/suoni/ding.mp3" },
   { emoji: "🤢", nome: "Rutto", file: "asset/suoni/burp.mp3" },
-  { emoji: "📯", nome: "Trombetta", suono: "trombetta" },
-  { emoji: "🎺", nome: "Womp womp", suono: "tromboneTriste" },
-  { emoji: "🥁", nome: "Ba-dum-tss", suono: "badumTss" },
-  { emoji: "💥", nome: "Vine boom", suono: "vineBoom" },
+  { emoji: "📯", nome: "Trombetta", file: "asset/suoni/sad_trumpet.mp3" },
+  { emoji: "🥁", nome: "Ba-dum-tss", file: "asset/suoni/ba_dum_tss.mp3" },
+  { emoji: "💥", nome: "Vine boom", file: "asset/suoni/vine-boom.mp3" },
+  { emoji: "😐", nome: "Bruh", file: "asset/suoni/bruh.mp3" },
 ];
 
 // Messaggio di auguri mostrato alla fine (puoi andare a capo liberamente)

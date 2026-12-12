@@ -112,30 +112,6 @@ export const SINTESI = {
       });
   },
 
-  corvo(c, t, uscita) {
-    for (let k = 0; k < 3; k++) {
-      const tt = t + k * 0.38;
-      const durata = 0.28;
-      const banda = filtro(c, "bandpass", 1100, 1.5);
-      const env = inviluppo(c, tt, 0.02, durata, 0.7);
-      banda.connect(env).connect(uscita);
-      const dist = distorsione(c, 8);
-      dist.connect(banda);
-      for (const [tipo, scarto] of [["sawtooth", 1], ["square", 1.02]]) {
-        const o = oscillatore(c, tipo, 620 * scarto);
-        o.frequency.setValueAtTime(620 * scarto, tt);
-        o.frequency.exponentialRampToValueAtTime(420 * scarto, tt + durata);
-        o.connect(dist);
-        suona([o], tt, durata);
-      }
-      const r = rumore(c, durata);
-      const g = c.createGain();
-      g.gain.value = 0.3;
-      r.connect(g).connect(banda);
-      suona([r], tt, durata);
-    }
-  },
-
   trombetta(c, t, uscita) {
     for (const [inizio, durata] of [[0, 0.13], [0.2, 0.13], [0.4, 0.8]]) {
       const tt = t + inizio;
