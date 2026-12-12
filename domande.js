@@ -5,7 +5,7 @@ export const TITOLO = "Il Grande Quiz della Dottoressa Albertini";
 export const NOME = "Amelia";
 
 // Codice segreto per entrare come festeggiata (dallo solo ad Amelia!)
-export const CODICE_FESTEGGIATA = "1234";
+export const CODICE_FESTEGGIATA = "110litri";
 
 // Frase mostrata alla fine in base alla percentuale di risposte giuste
 // (minimo: 1 = tutte giuste, 0.7 = almeno il 70%, …)
