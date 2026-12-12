@@ -23,7 +23,7 @@ export const STICKER = [
   "asset/sticker7.png", "asset/sticker8.png", "asset/sticker9.png",
 ];
 
-// Soundboard in fondo allo schermo degli spettatori: il suono parte sul telefono di chi lo preme.
+// Soundboard in fondo allo schermo degli spettatori: il suono parte su tutti i telefoni, anche su quello di Amelia.
 // I suoni già pronti sono: peto, rutto, campanello, corvo, trombetta, tromboneTriste,
 // badumTss, vineBoom, applausi.
 // Puoi aggiungere i tuoi file audio (mp3) mettendoli nella cartella asset/suoni/, così:

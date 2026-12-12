@@ -20,14 +20,14 @@ Sito-quiz per festeggiare la laurea di Amelia. La festeggiata risponde alle doma
 | `app.js` | Interfaccia: ruoli, schermate, eventi. `render()` è l'unico punto che disegna la pagina, per entrambi i ruoli, a partire dallo stato ricevuto dal database. |
 | `asset/` | Immagini: la foto in cima, gli sticker del carosello, le facce e gli screenshot delle domande. |
 | `coriandoli.js`, `sfondo.js` | Effetti grafici: coriandoli su canvas, carosello di sticker sullo sfondo. |
-| `suoni.js` | Soundboard degli spettatori: suoni sintetizzati con la Web Audio API (`SINTESI`) o file audio da `asset/suoni/`. Suonano solo sul telefono di chi preme, niente database. |
+| `suoni.js` | Soundboard degli spettatori: suoni sintetizzati con la Web Audio API (`SINTESI`) o file audio da `asset/suoni/`. Suonano subito sul telefono di chi preme e, tramite `quiz/suono`, su tutti gli altri. |
 | `firebase-config.js` | Configurazione del progetto Firebase. Non è segreta e **deve** restare nel repository, altrimenti il sito pubblicato non si collega. |
 | `database.rules.json` | Regole del Realtime Database. Si pubblicano a mano dalla console Firebase: non vengono applicate dal deploy. |
 
 ## Flusso dei dati
 
 - La festeggiata non modifica mai il DOM direttamente. `esegui(azione)` calcola il nuovo stato con `quiz.js` e lo scrive su `quiz/stato`; lo ridisegna `onValue`, come per gli spettatori.
-- Gli spettatori leggono soltanto. Si registrano in `quiz/spettatori/{id}` con `onDisconnect().remove()`, così la festeggiata vede quanti sono.
+- Gli spettatori non scrivono mai lo stato del quiz. Scrivono solo `quiz/suono` (`{ indice, id }`: l'ultimo suono premuto, posizione in `SOUNDBOARD`) e si registrano in `quiz/spettatori/{id}` con `onDisconnect().remove()`, così la festeggiata vede quanti sono.
 - Il ruolo sta in `data-ruolo` sul `<body>` (e in `sessionStorage`, per sopravvivere ai ricaricamenti). La visibilità legata al ruolo la gestisce il CSS: marca gli elementi con `solo-festeggiata`, `solo-spettatore` o `solo-dentro` invece di mostrarli e nasconderli da JS. "Esci" cancella il ruolo e smette di ascoltare il database, ma non tocca mai il quiz.
 
 ## Parti e domande

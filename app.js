@@ -6,7 +6,7 @@ import * as quiz from "./quiz.js";
 import { connetti, erroreConfigurazione } from "./sync.js";
 import { lanciaCoriandoli } from "./coriandoli.js";
 import { creaSfondo } from "./sfondo.js";
-import { riproduci, precarica } from "./suoni.js";
+import { riproduci, riproduciRemoto, preparaAudio, precarica } from "./suoni.js";
 
 const $ = (id) => document.getElementById(id);
 const SCHERMATE = ["errore", "ruolo", "codice", "attesa", "intro", "domanda", "finale"];
@@ -30,7 +30,7 @@ creaSoundboard();
 
 function creaSoundboard() {
   precarica(SOUNDBOARD);
-  $("soundboard").replaceChildren(...SOUNDBOARD.map((voce) => {
+  $("soundboard").replaceChildren(...SOUNDBOARD.map((voce, i) => {
     const b = document.createElement("button");
     b.className = "tasto-suono";
     const emoji = document.createElement("span");
@@ -38,6 +38,7 @@ function creaSoundboard() {
     b.append(emoji, voce.nome);
     b.addEventListener("click", () => {
       riproduci(voce);
+      sync.inviaSuono(i).catch((e) => console.error(e));
       b.classList.remove("suona");
       b.offsetWidth;
       b.classList.add("suona");
@@ -69,6 +70,8 @@ function entra(ruolo) {
   ascolti.push(isFesteggiata()
     ? sync.ascoltaNumeroSpettatori(mostraSpettatori)
     : sync.registraSpettatore());
+
+  ascolti.push(sync.ascoltaSuoni((i) => riproduciRemoto(SOUNDBOARD[i])));
 
   ascolti.push(sync.ascoltaStato(
     (dati) => {
@@ -122,6 +125,8 @@ function esegui(azione, ...argomenti) {
     alert("Errore di connessione a Firebase: riprova.");
   });
 }
+
+document.addEventListener("click", preparaAudio);
 
 $("btn-festeggiata").addEventListener("click", () => {
   $("input-codice").value = "";

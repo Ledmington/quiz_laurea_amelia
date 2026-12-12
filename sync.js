@@ -16,6 +16,8 @@ export function connetti(config) {
   const db = getDatabase(initializeApp(config));
   const refStato = ref(db, "quiz/stato");
   const refSpettatori = ref(db, "quiz/spettatori");
+  const refSuono = ref(db, "quiz/suono");
+  let mioSuono = null;
 
   return {
     ascoltaStato(callback, onErrore) {
@@ -25,6 +27,22 @@ export function connetti(config) {
     scriviStato(stato) {
       const dati = Object.fromEntries(Object.entries(stato).filter(([, v]) => v != null));
       return set(refStato, { ...dati, aggiornato: serverTimestamp() });
+    },
+
+    // Nel database resta solo l'ultimo suono; l'id distingue due pressioni uguali di fila.
+    inviaSuono(indice) {
+      mioSuono = Math.random();
+      return set(refSuono, { indice, id: mioSuono });
+    },
+
+    // Salta il primo valore, che è un suono vecchio, e i propri, già partiti al tocco.
+    ascoltaSuoni(callback) {
+      let primo = true;
+      return onValue(refSuono, (snap) => {
+        const suono = snap.val();
+        if (!primo && suono && suono.id !== mioSuono) callback(suono.indice);
+        primo = false;
+      }, (e) => console.error(e));
     },
 
     ascoltaNumeroSpettatori(callback) {

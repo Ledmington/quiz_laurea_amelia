@@ -18,6 +18,14 @@
         "aggiornato": { ".validate": "newData.isNumber()" },
         "$altro": { ".validate": false }
       },
+      "suono": {
+        ".read": true,
+        ".write": true,
+        ".validate": "newData.hasChildren(['indice', 'id'])",
+        "indice": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 100" },
+        "id": { ".validate": "newData.isNumber()" },
+        "$altro": { ".validate": false }
+      },
       "spettatori": {
         ".read": true,
         "$id": {

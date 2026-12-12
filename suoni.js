@@ -233,8 +233,9 @@ export const SINTESI = {
 let contesto = null;
 let uscita = null;
 
-// L'audio si può avviare solo dopo un tocco dell'utente: il contesto nasce al primo suono.
-function preparaAudio() {
+// L'audio si può avviare solo dopo un tocco dell'utente: va chiamata a ogni tocco, perché
+// il telefono può sospenderlo di nuovo (es. schermo bloccato).
+export function preparaAudio() {
   if (!contesto) {
     // Su iPhone fa suonare anche con l'interruttore del silenzioso attivo.
     if (navigator.audioSession) navigator.audioSession.type = "playback";
@@ -243,7 +244,7 @@ function preparaAudio() {
     uscita.gain.value = 0.9;
     uscita.connect(contesto.createDynamicsCompressor()).connect(contesto.destination);
   }
-  if (contesto.state === "suspended") contesto.resume();
+  if (contesto.state !== "running") contesto.resume();
   return contesto;
 }
 
@@ -279,6 +280,11 @@ async function suonaFile(file) {
   }
   sorgente.connect(uscita);
   sorgente.start();
+}
+
+// Per i suoni degli altri: ad audio bloccato si scartano, o partirebbero tutti insieme al primo tocco.
+export function riproduciRemoto(voce) {
+  if (voce && contesto?.state === "running") riproduci(voce);
 }
 
 export function riproduci(voce) {
