@@ -180,6 +180,16 @@ h1 {
   font-size: 0.85rem;
 }
 
+.muto #stato-suoni {
+  padding: 8px 18px;
+  border: 2px solid #fff;
+  background: var(--errore);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.muto #btn-muto { background: var(--oro); color: var(--testo); font-weight: 700; }
+
 main {
   width: 100%;
   max-width: 520px;

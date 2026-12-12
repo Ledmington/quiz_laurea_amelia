@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getDatabase, ref, set, push, remove, onValue, onDisconnect, serverTimestamp,
+  getDatabase, ref, get, set, push, remove, onValue, onDisconnect, serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const CAMPI_OBBLIGATORI = ["apiKey", "projectId", "appId", "databaseURL"];
@@ -48,6 +48,11 @@ export function connetti(config) {
 
     scriviMuto(muto) {
       return set(refMuto, muto);
+    },
+
+    // Nel database nuovo il valore manca: si parte con i suoni attivi.
+    async inizializzaMuto() {
+      if (!(await get(refMuto)).exists()) await set(refMuto, false);
     },
 
     ascoltaMuto(callback) {

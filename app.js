@@ -73,6 +73,7 @@ function entra(ruolo) {
     : sync.registraSpettatore());
 
   ascolti.push(sync.ascoltaMuto(mostraMuto));
+  if (isFesteggiata()) sync.inizializzaMuto().catch((e) => console.error(e));
   ascolti.push(sync.ascoltaSuoni((i) => riproduciRemoto(SOUNDBOARD[i])));
 
   ascolti.push(sync.ascoltaStato(
@@ -122,6 +123,8 @@ function mostraMuto(si) {
   muto = si;
   silenzia(muto);
   $("soundboard").inert = muto;
+  document.body.classList.toggle("muto", muto);
+  $("stato-suoni").textContent = muto ? "🔇 TUTTI SILENZIATI" : "🔊 Suoni attivi";
   $("btn-muto").textContent = muto ? "🔊 Riattiva i suoni" : "🔇 Silenzia tutti";
 }
 
