@@ -67,4 +67,4 @@ Il codice segreto si controlla nel browser e si legge nel sorgente: è una scelt
 
 ## Deploy
 
-GitHub Pages con "Deploy from a branch" dal branch `master`, cartella `/ (root)`, senza CI. Ogni push su `master` pubblica il sito dopo 1–2 minuti.
+GitHub Pages con "Deploy from a branch" dal branch `master`, cartella `/ (root)`. Ogni push su `master` pubblica il sito dopo 1–2 minuti. `.github/workflows/pubblica.yml` serve solo a richiedere a mano una nuova pubblicazione.

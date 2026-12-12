@@ -1,0 +1,15 @@
+# Ripubblica il sito a mano, anche dall'app GitHub: pages-build-deployment non si può avviare direttamente.
+name: Pubblica il sito
+
+on: workflow_dispatch
+
+permissions:
+  pages: write
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
