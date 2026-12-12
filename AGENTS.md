@@ -18,7 +18,7 @@ Sito-quiz per festeggiare la laurea di Amelia. La festeggiata risponde alle doma
 | `quiz.js` | Logica pura: ogni azione (`inizia`, `via`, `rispondi`, `giudica`, `avanti`, `ricomincia`) riceve lo stato e restituisce il nuovo stato, o `null` se non è permessa. Niente DOM né Firebase. |
 | `sync.js` | Unico punto che parla con Firebase: stato condiviso, presenza degli spettatori, controllo della configurazione. |
 | `app.js` | Interfaccia: ruoli, schermate, eventi. `render()` è l'unico punto che disegna la pagina, per entrambi i ruoli, a partire dallo stato ricevuto dal database. |
-| `asset/` | Immagini: la foto in cima, gli sticker del carosello, le facce e gli screenshot delle domande. |
+| `asset/` | Immagini: la foto in cima, gli sticker del carosello (`asset/sticker/`), le facce e gli screenshot delle domande. |
 | `coriandoli.js`, `sfondo.js` | Effetti grafici: coriandoli su canvas, carosello di sticker sullo sfondo. |
 | `suoni.js` | Soundboard degli spettatori: suoni sintetizzati con la Web Audio API (`SINTESI`) o file audio da `asset/suoni/`. Suonano subito sul telefono di chi preme e, tramite `quiz/suono`, su tutti gli altri. |
 | `firebase-config.js` | Configurazione del progetto Firebase. Non è segreta e **deve** restare nel repository, altrimenti il sito pubblicato non si collega. |

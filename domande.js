@@ -16,11 +16,11 @@ export const FRASI_PUNTEGGIO = [
   { minimo: 0, frase: "Per fortuna la laurea l'hai già presa! 😂" },
 ];
 
-// Immagini che scorrono sullo sfondo: mettile nella cartella asset/ e aggiungile qui
+// Immagini che scorrono sullo sfondo: mettile nella cartella asset/sticker/ e aggiungile qui
 export const STICKER = [
-  "asset/sticker1.png", "asset/sticker2.png", "asset/sticker3.png",
-  "asset/sticker4.png", "asset/sticker5.png", "asset/sticker6.png",
-  "asset/sticker7.png", "asset/sticker8.png", "asset/sticker9.png",
+  "asset/sticker/sticker1.png", "asset/sticker/sticker2.png", "asset/sticker/sticker3.png",
+  "asset/sticker/sticker4.png", "asset/sticker/sticker5.png", "asset/sticker/sticker6.png",
+  "asset/sticker/sticker7.png", "asset/sticker/sticker8.png", "asset/sticker/sticker9.png",
 ];
 
 // Soundboard in fondo allo schermo degli spettatori: il suono parte su tutti i telefoni, anche su quello di Amelia.
