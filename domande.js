@@ -167,7 +167,7 @@ export const PARTI = [
       { immagine: "asset/facce/fedez.png", risposta: "Fedez" }, // Thomas Baldi
       { immagine: "asset/facce/cinese.png", risposta: "Il cinese" }, // Andrea Giulianelli
       { immagine: "asset/facce/uomo-gomma.png", risposta: "Uomo gomma" }, // Alex Baiardi
-      { immagine: "asset/facce/biondo.png", risposta: "Biondo" }, // Alex Giorgetti
+      { immagine: "asset/facce/biondo.png", risposta: "Gucci/Biondo" }, // Alex Giorgetti
     ],
   },
   {
