@@ -151,9 +151,8 @@ $("form-codice").addEventListener("submit", (e) => {
 
 $("btn-esci").addEventListener("click", esci);
 
-$("btn-ricomincia").addEventListener("click", () => {
-  if (confirm("Vuoi davvero ricominciare il quiz da capo?")) esegui(quiz.ricomincia);
-});
+$("btn-ricomincia").addEventListener("click", () => $("conferma-ricomincia").showModal());
+$("btn-conferma-ricomincia").addEventListener("click", () => esegui(quiz.ricomincia));
 
 $("btn-inizia").addEventListener("click", () => esegui(quiz.inizia, PARTI));
 

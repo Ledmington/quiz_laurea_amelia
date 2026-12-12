@@ -103,6 +103,15 @@
     </section>
   </main>
 
+  <dialog id="conferma-ricomincia" class="schermata conferma" aria-labelledby="titolo-conferma">
+    <p id="titolo-conferma" class="sottotitolo">Ricominciare da capo? 🔄</p>
+    <p>Il punteggio si azzera e il quiz torna all'inizio per tutti.</p>
+    <form method="dialog" class="giudizio">
+      <button class="btn btn-secondario">Annulla</button>
+      <button id="btn-conferma-ricomincia" class="btn btn-sbagliato">Ricomincia</button>
+    </form>
+  </dialog>
+
   <nav id="soundboard" class="soundboard solo-spettatore" aria-label="Soundboard"></nav>
 
   <script type="module" src="app.js"></script>

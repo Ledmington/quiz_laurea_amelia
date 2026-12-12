@@ -329,6 +329,9 @@ h2 {
   color: var(--rosso);
 }
 
+.conferma { width: calc(100% - 32px); max-width: 400px; color: var(--testo); }
+.conferma::backdrop { background: rgba(40, 6, 6, 0.7); }
+
 .navigazione { display: flex; gap: 10px; }
 .navigazione .btn:disabled { opacity: 0.4; cursor: default; }
 
