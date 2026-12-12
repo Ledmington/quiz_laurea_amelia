@@ -40,6 +40,8 @@ Il tipo di domanda si deduce dalla forma, non da un campo:
 
 Prima che la festeggiata risponda, gli spettatori possono aprire il menu "Sbircia la risposta" (`#sbircia`); dopo, la risposta compare a tutti.
 
+Durante le domande gli spettatori possono sfogliare tutto il quiz: la posizione sta solo in `vista` (`app.js`), mai nel database. `diretta` è lo stato del database, `stato` quello disegnato.
+
 Forma di `quiz/stato`:
 
 ```js

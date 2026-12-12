@@ -56,7 +56,9 @@ const sync = connetti(firebaseConfig);
 // Il ruolo vive in data-ruolo sul body: il CSS mostra .solo-festeggiata / .solo-spettatore / .solo-dentro.
 const isFesteggiata = () => document.body.dataset.ruolo === "festeggiata";
 
-let stato = quiz.STATO_INIZIALE;
+let diretta = quiz.STATO_INIZIALE; // lo stato nel database
+let vista = null; // { parte, indice } della domanda che lo spettatore sfoglia, null se segue la diretta
+let stato = diretta; // quello che si disegna: la diretta o la domanda sfogliata
 let ultimaFase = null; // i coriandoli partono solo entrando nel finale
 let ascolti = []; // funzioni per smettere di ascoltare il database all'uscita
 
@@ -70,8 +72,8 @@ function entra(ruolo) {
 
   ascolti.push(sync.ascoltaStato(
     (dati) => {
-      stato = quiz.normalizza(dati, PARTI);
-      render();
+      diretta = quiz.normalizza(dati, PARTI);
+      aggiorna();
     },
     (e) => {
       console.error(e);
@@ -80,10 +82,24 @@ function entra(ruolo) {
   ));
 }
 
+// Attesa e finale riportano tutti in diretta, come anche raggiungere la domanda in corso.
+function aggiorna() {
+  const raggiunta = diretta.fase === "domanda" && vista?.parte === diretta.parte && vista.indice === diretta.indice;
+  if (raggiunta || diretta.fase === "attesa" || diretta.fase === "finale") vista = null;
+  stato = vista ? { fase: "domanda", ...vista, punteggio: diretta.punteggio } : diretta;
+  render();
+}
+
+function sfoglia(passo) {
+  vista = quiz.domandaVicina(stato, passo, PARTI) ?? vista;
+  aggiorna();
+}
+
 function esci() {
   ascolti.forEach((smetti) => smetti());
   ascolti = [];
-  stato = quiz.STATO_INIZIALE;
+  stato = diretta = quiz.STATO_INIZIALE;
+  vista = null;
   ultimaFase = null;
   delete document.body.dataset.ruolo;
   delete document.body.dataset.fase;
@@ -148,6 +164,13 @@ $("btn-sbagliato").addEventListener("click", () => esegui(quiz.giudica, false, P
 
 $("btn-avanti").addEventListener("click", () => esegui(quiz.avanti, PARTI));
 
+$("btn-precedente").addEventListener("click", () => sfoglia(-1));
+$("btn-successiva").addEventListener("click", () => sfoglia(1));
+$("btn-diretta").addEventListener("click", () => {
+  vista = null;
+  aggiorna();
+});
+
 function render() {
   document.body.dataset.fase = stato.fase;
   if (stato.fase === "intro") renderIntro();
@@ -186,7 +209,9 @@ function renderDomanda() {
 
   // Si richiude a ogni nuova domanda, per non svelarne subito la risposta.
   const soluzione = (aScelta ? d.risposte[d.corretta] : d.risposta) ?? "";
-  if (risposto || $("soluzione").textContent !== soluzione) $("sbircia").open = false;
+  const chiave = `${stato.parte}-${stato.indice}`;
+  if (risposto || $("sbircia").dataset.chiave !== chiave) $("sbircia").open = false;
+  $("sbircia").dataset.chiave = chiave;
   $("soluzione").textContent = soluzione;
   visibile($("sbircia"), !risposto);
 
@@ -207,6 +232,10 @@ function renderDomanda() {
   $("attesa-risposta").textContent = risposto
     ? "In attesa della prossima domanda… ⏳"
     : `${NOME} sta pensando… 🤔`;
+  visibile($("attesa-risposta"), !vista);
+  visibile($("btn-diretta"), Boolean(vista));
+  $("btn-precedente").disabled = !quiz.domandaVicina(stato, -1, PARTI);
+  $("btn-successiva").disabled = !quiz.domandaVicina(stato, 1, PARTI);
 }
 
 // Prima della risposta mostra il dettaglio (un'altra immagine o uno zoom), dopo l'immagine intera.

@@ -10,6 +10,13 @@ export const domandaCorrente = (stato, parti) => parti[stato.parte]?.domande[sta
 
 export const totaleDomande = (parti) => parti.reduce((n, p) => n + p.domande.length, 0);
 
+// La posizione della domanda precedente (passo -1) o successiva (passo 1), anche in un'altra parte.
+export function domandaVicina({ parte, indice }, passo, parti) {
+  const posizioni = parti.flatMap((p, i) => p.domande.map((_, j) => ({ parte: i, indice: j })));
+  const attuale = posizioni.findIndex((p) => p.parte === parte && p.indice === indice);
+  return posizioni[attuale + passo] ?? null;
+}
+
 export function normalizza(stato, parti) {
   if (!stato) return STATO_INIZIALE;
   const s = { parte: 0, ...stato };

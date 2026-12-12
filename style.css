@@ -329,6 +329,9 @@ h2 {
   color: var(--rosso);
 }
 
+.navigazione { display: flex; gap: 10px; }
+.navigazione .btn:disabled { opacity: 0.4; cursor: default; }
+
 .sbircia { margin-top: 12px; color: #7a6a5a; }
 .sbircia summary { padding: 12px; cursor: pointer; }
 .sbircia p { margin: 0; font-weight: 700; color: var(--rosso); }
